@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Free Bulk Phone Number Extractor & Cleaner (International & PH)</title>
+    <meta name="description" content="Free online phone number extractor and cleaner. Extract, format, and remove duplicate mobile numbers for USA, UK, Canada, Australia, Philippines, and international formats.">
+    <style>
+        :root { color-scheme: dark; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #0a0a0c; color: #e4e4e7; margin: 0; padding: 15px; display: flex; flex-direction: column; align-items: center; }
+        .announcement-bar { width: 100%; max-width: 728px; background-color: #00d2db; color: #0a0a0c; font-weight: bold; text-align: center; padding: 8px 12px; border-radius: 6px; margin-bottom: 10px; font-size: 13px; display: none; box-sizing: border-box; }
+        .ad-horizontal { width: 100%; max-width: 728px; height: 90px; background-color: #111115; border: 1px dashed #2a2a32; border-radius: 8px; display: flex; align-items: center; justify-content: center; color: #52525b; font-size: 13px; margin: 8px 0; overflow: hidden; }
+        @media (max-width: 768px) { .ad-horizontal { max-width: 320px; height: 50px; font-size: 11px; } }
+        .main-workspace { display: flex; justify-content: center; align-items: flex-start; gap: 20px; width: 100%; max-width: 1120px; margin: 8px 0; }
+        .ad-vertical { width: 160px; height: 600px; background-color: #111115; border: 1px dashed #2a2a32; border-radius: 8px; display: flex; align-items: center; justify-content: center; text-align: center; color: #52525b; font-size: 13px; flex-shrink: 0; position: sticky; top: 20px; overflow: hidden; }
+        @media (max-width: 1050px) { .ad-vertical { display: none; } }
+        .app-container { background-color: #141418; padding: 22px; border-radius: 12px; box-shadow: 0 8px 30px rgba(0,0,0,0.8); width: 100%; max-width: 680px; border: 1px solid #27272a; box-sizing: border-box; }
+        h1 { color: #00d2db; font-size: 23px; margin-top: 0; margin-bottom: 5px; text-align: center; font-weight: 800; }
+        .subtitle { text-align: center; color: #71717a; font-size: 13px; margin-bottom: 18px; }
+        .options-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; background-color: #0e0e11; padding: 12px; border-radius: 8px; border: 1px solid #27272a; margin-bottom: 15px; }
+        .option-item label { display: block; font-size: 12px; color: #a1a1aa; margin-bottom: 5px; font-weight: bold; }
+        select { width: 100%; padding: 10px; background-color: #1c1c21; color: #f4f4f5; border: 1px solid #3f3f46; border-radius: 5px; font-size: 14px; box-sizing: border-box; }
+        select:focus { border-color: #00d2db; outline: none; }
+        .field-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; gap: 8px; }
+        .field-label { font-weight: bold; color: #a1a1aa; font-size: 14px; }
+        .btn-paste-mini { background-color: #00d2db; color: #0a0a0c; border: none; padding: 6px 12px; border-radius: 5px; font-size: 12px; font-weight: bold; cursor: pointer; }
+        .stats-badge { background-color: #1c1c21; color: #00e676; padding: 4px 10px; border-radius: 12px; font-size: 11px; font-weight: bold; border: 1px solid #27272a; white-space: nowrap; }
+        textarea { width: 100%; height: 155px; padding: 12px; background-color: #0e0e11; color: #f4f4f5; border: 1px solid #3f3f46; border-radius: 6px; box-sizing: border-box; resize: vertical; font-size: 16px; font-family: monospace; margin-bottom: 15px; }
+        textarea:focus { border-color: #00d2db; outline: none; box-shadow: 0 0 8px rgba(0, 210, 219, 0.25); }
+        .btn-container { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        button { padding: 13px; font-size: 15px; font-weight: bold; border: none; border-radius: 6px; cursor: pointer; transition: background 0.2s, transform 0.1s; }
+        button:active { transform: scale(0.98); }
+        .btn-copy { background-color: #00e676; color: #0a0a0c; grid-column: span 2; }
+        .btn-copy:hover { background-color: #00c853; }
+        .btn-download { background-color: #3b82f6; color: #fff; }
+        .btn-download:hover { background-color: #2563eb; }
+        .btn-clear { background-color: #27272a; color: #e4e4e7; }
+        .btn-clear:hover { background-color: #3f3f46; }
+        .status-msg { margin-top: 12px; text-align: center; font-size: 14px; color: #00e676; font-weight: bold; display: none; }
+        .seo-info { max-width: 680px; margin-top: 15px; margin-bottom: 10px; color: #71717a; font-size: 12px; line-height: 1.6; text-align: center; }
+    </style>
+</head>
+<body>
+
+    <div id="announcementBar" class="announcement-bar"></div>
+
+    <!-- AD SLOT 1 -->
+    <div id="ad-top" class="ad-horizontal">Top Ad Space (728x90 / 320x50)</div>
+
+    <div class="main-workspace">
+        <!-- AD SLOT 2 -->
+        <div id="ad-left" class="ad-vertical">Left Ad<br>(160x600)</div>
+
+        <div class="app-container">
+            <h1>🌍 Bulk Phone Number Extractor & Cleaner</h1>
+            <p class="subtitle">Extract, format, and deduplicate mobile numbers for PH, USA, UK, and International lists.</p>
+
+            <div class="options-grid">
+                <div class="option-item">
+                    <label for="countryMode">Region / Country:</label>
+                    <select id="countryMode" onchange="updateFormatOptions(); cleanNumbers();">
+                        <option value="PH">🇵🇭 Philippines (09 / +639)</option>
+                        <option value="US">🇺🇸 USA / Canada (+1)</option>
+                        <option value="UK">🇬🇧 United Kingdom (+44)</option>
+                        <option value="AU">🇦🇺 Australia (+61)</option>
+                        <option value="INTL">🌐 All International (+Code)</option>
+                    </select>
+                </div>
+                <div class="option-item">
+                    <label for="prefixFormat">Output Format:</label>
+                    <select id="prefixFormat" onchange="cleanNumbers()">
+                        <option value="local">Local Format (09XXXXXXXXX)</option>
+                        <option value="intl">International (+639XXXXXXXXX)</option>
+                        <option value="code">Country Code Only (639XXXXXXXXX)</option>
+                    </select>
+                </div>
+                <div class="option-item">
+                    <label for="separatorFormat">End Separator:</label>
+                    <select id="separatorFormat" onchange="cleanNumbers()">
+                        <option value="none">None (New Line Only)</option>
+                        <option value=";">Semicolon (;)</option>
+                        <option value=",">Comma (,)</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="field-header">
+                <label for="inputData" class="field-label">1. Paste Raw Text, Orders, or Chat Logs:</label>
+                <button type="button" class="btn-paste-mini" onclick="pasteFromClipboard()">📋 Paste Text</button>
+            </div>
+            <textarea id="inputData" placeholder="Tap 'Paste Text' or paste messy text containing phone numbers..." oninput="cleanNumbers()"></textarea>
+            
+            <div class="field-header">
+                <label for="outputData" class="field-label">2. Cleaned & Unique Numbers:</label>
+                <span id="statsBadge" class="stats-badge">0 Unique | 0 Removed</span>
+            </div>
+            <textarea id="outputData" readonly placeholder="Cleaned numbers will appear here..." onclick="copyToClipboard()"></textarea>
+            
+            <div class="btn-container">
+                <button type="button" class="btn-copy" onclick="copyToClipboard()">✅ Copy All Cleaned Numbers</button>
+                <button type="button" class="btn-download" onclick="downloadCSV()">📥 Download CSV</button>
+                <button type="button" class="btn-clear" onclick="clearAll()">🗑️ Clear</button>
+            </div>
+            
+            <div id="statusMsg" class="status-msg">Copied to clipboard! Ready for Excel, Google Sheets, or CRM.</div>
+        </div>
+
+        <!-- AD SLOT 3 -->
+        <div id="ad-right" class="ad-vertical">Right Ad<br>(160x600)</div>
+    </div>
+
+    <div class="seo-info">
+        <strong>100% Private & Browser-Based:</strong> Works on Android, iPhone, Windows, and Mac. All data extraction and deduplication happens locally inside your browser—no contact lists are ever uploaded or stored on any server.
+    </div>
+
+    <!-- AD SLOT 4 -->
+    <div id="ad-bottom" class="ad-horizontal">Bottom Ad Space (728x90 / 320x50)</div>
+<script>
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw0QkyXlQ1tlgdqh1TVluMVKavrrHpKPbDX62CESTBHRmxRsPzgxscPPoP-igdYZapnkQ/exec";
+let lastCleanedCount = 0;
+let lastAdRefreshTime = Date.now();
+
+function updateFormatOptions() {
+    const country = document.getElementById('countryMode').value;
+    const formatSelect = document.getElementById('prefixFormat');
+    if (country === 'PH') {
+        formatSelect.innerHTML = '<option value="local">Local (09XXXXXXXXX)</option><option value="intl">International (+639XXXXXXXXX)</option><option value="code">Code Only (639XXXXXXXXX)</option>';
+    } else if (country === 'US') {
+        formatSelect.innerHTML = '<option value="intl">International (+1XXXXXXXXXX)</option><option value="local">10-Digit Only (XXXXXXXXXX)</option><option value="pretty">US Dashed (XXX-XXX-XXXX)</option>';
+    } else if (country === 'UK') {
+        formatSelect.innerHTML = '<option value="intl">International (+447XXXXXXXXX)</option><option value="local">Local UK (07XXXXXXXXX)</option>';
+    } else if (country === 'AU') {
+        formatSelect.innerHTML = '<option value="intl">International (+614XXXXXXXX)</option><option value="local">Local AU (04XXXXXXXX)</option>';
+    } else {
+        formatSelect.innerHTML = '<option value="intl">Standard (+CountryCodeNumber)</option><option value="code">Digits Only (No + Sign)</option>';
+    }
+}
+
+function loadAdSlots() { lastAdRefreshTime = Date.now(); }
+function refreshAdsSafely() { if (Date.now() - lastAdRefreshTime >= 60000) loadAdSlots(); }
+
+function getSessionId() {
+    let sid = sessionStorage.getItem("user_sid");
+    if (!sid) {
+        sid = "U-" + Math.random().toString(36).substring(2, 9).toUpperCase();
+        sessionStorage.setItem("user_sid", sid);
+    }
+    return sid;
+}
+
+function getDeviceType() { return /Mobi|Android|iPhone/i.test(navigator.userAgent) ? "Mobile" : "PC"; }
+
+function pingGoogleSheet(actionType, numCount) {
+    if (!SCRIPT_URL || SCRIPT_URL.includes("PASTE_YOUR")) return;
+    const jitter = Math.floor(Math.random() * 3000);
+    setTimeout(() => {
+        const url = `${SCRIPT_URL}?action=${actionType}&sid=${getSessionId()}&dev=${getDeviceType()}&count=${numCount}`;
+        fetch(url).then(res => res.json()).then(data => {
+            const bar = document.getElementById("announcementBar");
+            if (data.announcement && data.announcement.trim() !== "") { bar.textContent = data.announcement; bar.style.display = "block"; }
+            else if (data.status === "ok") { bar.style.display = "none"; }
+        }).catch(() => {});
+    }, jitter);
+}
+
+window.onload = function() {
+    loadAdSlots();
+    pingGoogleSheet("ping", 0);
+    setInterval(() => pingGoogleSheet("ping", 0), 180000);
+};
+
+async function pasteFromClipboard() {
+    try {
+        const text = await navigator.clipboard.readText();
+        document.getElementById('inputData').value = text;
+        cleanNumbers();
+    } catch (err) { alert("Please tap inside the text box and select 'Paste' manually."); }
+}
+function cleanNumbers() {
+    const input = document.getElementById('inputData').value;
+    const country = document.getElementById('countryMode').value;
+    const format = document.getElementById('prefixFormat').value;
+    const separator = document.getElementById('separatorFormat').value;
+    const suffix = (separator === 'none') ? '' : separator;
+    let cleanedList = [], duplicateCount = 0;
+
+    function addUnique(formattedNum) {
+        const finalStr = formattedNum + suffix;
+        if (cleanedList.indexOf(finalStr) === -1) cleanedList.push(finalStr);
+        else duplicateCount++;
+    }
+
+    if (country === 'PH') {
+        const matches = input.match(/(?:\+?63|0)[\s.-]*9[\d\s.-]{8,14}/g);
+        if (matches) matches.forEach(m => {
+            const d = m.replace(/\D/g, '');
+            if ((d.startsWith('09') && d.length === 11) || (d.startsWith('639') && d.length === 12)) {
+                const core = d.startsWith('63') ? d.substring(2) : d.substring(1);
+                addUnique(format === 'local' ? '0' + core : (format === 'intl' ? '+63' + core : '63' + core));
+            }
+        });
+    } else if (country === 'US') {
+        const matches = input.match(/(?:\+?1[\s.-]*)?\(?\d{3}\)?[\s.-]*\d{3}[\s.-]*\d{4}/g);
+        if (matches) matches.forEach(m => {
+            let d = m.replace(/\D/g, '');
+            if (d.length === 11 && d.startsWith('1')) d = d.substring(1);
+            if (d.length === 10 && !d.startsWith('0') && !d.startsWith('1')) {
+                addUnique(format === 'intl' ? '+1' + d : (format === 'pretty' ? d.slice(0,3)+'-'+d.slice(3,6)+'-'+d.slice(6) : d));
+            }
+        });
+    } else if (country === 'UK') {
+        const matches = input.match(/(?:\+?44|0)[\s.-]*7[\d\s.-]{8,13}/g);
+        if (matches) matches.forEach(m => {
+            const d = m.replace(/\D/g, '');
+            if ((d.startsWith('07') && d.length === 11) || (d.startsWith('447') && d.length === 12)) {
+                const core = d.startsWith('44') ? d.substring(2) : d.substring(1);
+                addUnique(format === 'intl' ? '+44' + core : '0' + core);
+            }
+        });
+    } else if (country === 'AU') {
+        const matches = input.match(/(?:\+?61|0)[\s.-]*4[\d\s.-]{7,12}/g);
+        if (matches) matches.forEach(m => {
+            const d = m.replace(/\D/g, '');
+            if ((d.startsWith('04') && d.length === 10) || (d.startsWith('614') && d.length === 11)) {
+                const core = d.startsWith('61') ? d.substring(2) : d.substring(1);
+                addUnique(format === 'intl' ? '+61' + core : '0' + core);
+            }
+        });
+    } else {
+        const matches = input.match(/\+\d[\d\s.-]{7,18}\d/g);
+        if (matches) matches.forEach(m => {
+            const d = m.replace(/\D/g, '');
+            if (d.length >= 8 && d.length <= 15) addUnique(format === 'intl' ? '+' + d : d);
+        });
+    }
+
+    lastCleanedCount = cleanedList.length;
+    document.getElementById('statsBadge').textContent = cleanedList.length + " Unique | " + duplicateCount + " Removed";
+    document.getElementById('outputData').value = cleanedList.length > 0 ? cleanedList.join('\n') : "";
+}
+
+function copyToClipboard() {
+    var outputText = document.getElementById('outputData');
+    if (outputText.value.trim() === "") return;
+    outputText.select();
+    outputText.setSelectionRange(0, 99999);
+    navigator.clipboard.writeText(outputText.value);
+    pingGoogleSheet("copy", lastCleanedCount);
+    refreshAdsSafely();
+    var msg = document.getElementById('statusMsg');
+    msg.style.display = 'block';
+    setTimeout(() => { msg.style.display = 'none'; }, 2500);
+}
+
+function downloadCSV() {
+    var outputText = document.getElementById('outputData').value.trim();
+    if (outputText === "") return;
+    pingGoogleSheet("copy", lastCleanedCount);
+    refreshAdsSafely();
+    var csvContent = "data:text/csv;charset=utf-8,Phone Number\n" + outputText.replace(/;/g, '').replace(/,/g, '');
+    var link = document.createElement("a");
+    link.setAttribute("href", encodeURI(csvContent));
+    link.setAttribute("download", "cleaned_numbers.csv");
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+}
+
+function clearAll() {
+    document.getElementById('inputData').value = '';
+    document.getElementById('outputData').value = '';
+    lastCleanedCount = 0;
+    document.getElementById('statsBadge').textContent = "0 Unique | 0 Removed";
+    refreshAdsSafely();
+}
+</script>
+</body>
+</html>
