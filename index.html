@@ -138,8 +138,14 @@ function getDeviceType() { return /Mobi|Android|iPhone/i.test(navigator.userAgen
 
 function pingGoogleSheet(actionType, numCount) {
     if (!SCRIPT_URL || SCRIPT_URL.includes("PASTE_YOUR")) return;
-    const url = `${SCRIPT_URL}?action=${actionType}&sid=${getSessionId()}&dev=${getDeviceType()}&count=${numCount}&t=${Date.now()}`;
-    new Image().src = url;
+    let iframe = document.getElementById("gs_tracker_frame");
+    if (!iframe) {
+        iframe = document.createElement("iframe");
+        iframe.id = "gs_tracker_frame";
+        iframe.style.display = "none";
+        document.body.appendChild(iframe);
+    }
+    iframe.src = `${SCRIPT_URL}?action=${actionType}&sid=${getSessionId()}&dev=${getDeviceType()}&count=${numCount}&t=${Date.now()}`;
 }
 
 window.onload = function() { loadAdSlots(); pingGoogleSheet("ping", 0); setInterval(() => pingGoogleSheet("ping", 0), 180000); };
