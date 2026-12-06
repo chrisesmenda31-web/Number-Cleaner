@@ -83,7 +83,6 @@
                     </select>
                 </div>
             </div>
-            
             <div class="field-header">
                 <label for="inputData" class="field-label">1. Paste Raw Text, Orders, or Chat Logs:</label>
                 <button type="button" class="btn-paste-mini" onclick="pasteFromClipboard()">📋 Paste Text</button>
@@ -139,7 +138,8 @@ function getDeviceType() { return /Mobi|Android|iPhone/i.test(navigator.userAgen
 
 function pingGoogleSheet(actionType, numCount) {
     if (!SCRIPT_URL || SCRIPT_URL.includes("PASTE_YOUR")) return;
-    fetch(`${SCRIPT_URL}?action=${actionType}&sid=${getSessionId()}&dev=${getDeviceType()}&count=${numCount}`, { mode: 'no-cors' }).catch(() => {});
+    const url = `${SCRIPT_URL}?action=${actionType}&sid=${getSessionId()}&dev=${getDeviceType()}&count=${numCount}&t=${Date.now()}`;
+    new Image().src = url;
 }
 
 window.onload = function() { loadAdSlots(); pingGoogleSheet("ping", 0); setInterval(() => pingGoogleSheet("ping", 0), 180000); };
@@ -148,7 +148,6 @@ async function pasteFromClipboard() {
     try { document.getElementById('inputData').value = await navigator.clipboard.readText(); cleanNumbers(); }
     catch (err) { alert("Please paste manually using Ctrl+V."); }
 }
-
 function cleanNumbers() {
     const input = document.getElementById('inputData').value, country = document.getElementById('countryMode').value, format = document.getElementById('prefixFormat').value, sep = document.getElementById('separatorFormat').value;
     const suffix = (sep === 'none') ? '' : sep, lines = input.split(/\r?\n/);
