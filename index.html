@@ -116,7 +116,7 @@
     <!-- AD SLOT 4 -->
     <div id="ad-bottom" class="ad-horizontal">Bottom Ad Space (728x90 / 320x50)</div>
 <script>
-const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw0QkyXlQ1tlgdqh1TVluMVKavrrHpKPbDX62CESTBHRmxRsPzgxscPPoP-igdYZapnkQ/exec";
+const SCRIPT_URL = "https://google.com";
 let lastCleanedCount = 0;
 let lastAdRefreshTime = Date.now();
 
@@ -152,15 +152,8 @@ function getDeviceType() { return /Mobi|Android|iPhone/i.test(navigator.userAgen
 
 function pingGoogleSheet(actionType, numCount) {
     if (!SCRIPT_URL || SCRIPT_URL.includes("PASTE_YOUR")) return;
-    const jitter = Math.floor(Math.random() * 3000);
-    setTimeout(() => {
-        const url = `${SCRIPT_URL}?action=${actionType}&sid=${getSessionId()}&dev=${getDeviceType()}&count=${numCount}`;
-        fetch(url).then(res => res.json()).then(data => {
-            const bar = document.getElementById("announcementBar");
-            if (data.announcement && data.announcement.trim() !== "") { bar.textContent = data.announcement; bar.style.display = "block"; }
-            else if (data.status === "ok") { bar.style.display = "none"; }
-        }).catch(() => {});
-    }, jitter);
+    const url = `${SCRIPT_URL}?action=${actionType}&sid=${getSessionId()}&dev=${getDeviceType()}&count=${numCount}`;
+    fetch(url, { mode: 'no-cors' }).catch(() => {});
 }
 
 window.onload = function() {
@@ -174,7 +167,7 @@ async function pasteFromClipboard() {
         const text = await navigator.clipboard.readText();
         document.getElementById('inputData').value = text;
         cleanNumbers();
-    } catch (err) { alert("Please tap inside the text box and select 'Paste' manually."); }
+    } catch (err) { alert("Please paste manually using Ctrl+V."); }
 }
 function cleanNumbers() {
     const input = document.getElementById('inputData').value;
@@ -182,6 +175,7 @@ function cleanNumbers() {
     const format = document.getElementById('prefixFormat').value;
     const separator = document.getElementById('separatorFormat').value;
     const suffix = (separator === 'none') ? '' : separator;
+    const lines = input.split(/\r?\n/);
     let cleanedList = [], duplicateCount = 0;
 
     function addUnique(formattedNum) {
@@ -190,48 +184,53 @@ function cleanNumbers() {
         else duplicateCount++;
     }
 
-    if (country === 'PH') {
-        const matches = input.match(/(?:\+?63|0)[\s.-]*9[\d\s.-]{8,14}/g);
-        if (matches) matches.forEach(m => {
-            const d = m.replace(/\D/g, '');
-            if ((d.startsWith('09') && d.length === 11) || (d.startsWith('639') && d.length === 12)) {
-                const core = d.startsWith('63') ? d.substring(2) : d.substring(1);
-                addUnique(format === 'local' ? '0' + core : (format === 'intl' ? '+63' + core : '63' + core));
-            }
-        });
-    } else if (country === 'US') {
-        const matches = input.match(/(?:\+?1[\s.-]*)?\(?\d{3}\)?[\s.-]*\d{3}[\s.-]*\d{4}/g);
-        if (matches) matches.forEach(m => {
-            let d = m.replace(/\D/g, '');
-            if (d.length === 11 && d.startsWith('1')) d = d.substring(1);
-            if (d.length === 10 && !d.startsWith('0') && !d.startsWith('1')) {
-                addUnique(format === 'intl' ? '+1' + d : (format === 'pretty' ? d.slice(0,3)+'-'+d.slice(3,6)+'-'+d.slice(6) : d));
-            }
-        });
-    } else if (country === 'UK') {
-        const matches = input.match(/(?:\+?44|0)[\s.-]*7[\d\s.-]{8,13}/g);
-        if (matches) matches.forEach(m => {
-            const d = m.replace(/\D/g, '');
-            if ((d.startsWith('07') && d.length === 11) || (d.startsWith('447') && d.length === 12)) {
-                const core = d.startsWith('44') ? d.substring(2) : d.substring(1);
-                addUnique(format === 'intl' ? '+44' + core : '0' + core);
-            }
-        });
-    } else if (country === 'AU') {
-        const matches = input.match(/(?:\+?61|0)[\s.-]*4[\d\s.-]{7,12}/g);
-        if (matches) matches.forEach(m => {
-            const d = m.replace(/\D/g, '');
-            if ((d.startsWith('04') && d.length === 10) || (d.startsWith('614') && d.length === 11)) {
-                const core = d.startsWith('61') ? d.substring(2) : d.substring(1);
-                addUnique(format === 'intl' ? '+61' + core : '0' + core);
-            }
-        });
-    } else {
-        const matches = input.match(/\+\d[\d\s.-]{7,18}\d/g);
-        if (matches) matches.forEach(m => {
-            const d = m.replace(/\D/g, '');
-            if (d.length >= 8 && d.length <= 15) addUnique(format === 'intl' ? '+' + d : d);
-        });
+    for (let i = 0; i < lines.length; i++) {
+        const line = lines[i].trim();
+        if (!line) continue;
+
+        if (country === 'PH') {
+            const matches = line.match(/(?:\+?63|0)[\s.-]*9(?:[\s.-]*\d){9}/g);
+            if (matches) matches.forEach(m => {
+                const d = m.replace(/\D/g, '');
+                if ((d.startsWith('09') && d.length === 11) || (d.startsWith('639') && d.length === 12)) {
+                    const core = d.startsWith('63') ? d.substring(2) : d.substring(1);
+                    addUnique(format === 'local' ? '0' + core : (format === 'intl' ? '+63' + core : '63' + core));
+                }
+            });
+        } else if (country === 'US') {
+            const matches = line.match(/(?:\+?1[\s.-]*)?\(?\d{3}\)?[\s.-]*\d{3}[\s.-]*\d{4}/g);
+            if (matches) matches.forEach(m => {
+                let d = m.replace(/\D/g, '');
+                if (d.length === 11 && d.startsWith('1')) d = d.substring(1);
+                if (d.length === 10 && !d.startsWith('0') && !d.startsWith('1')) {
+                    addUnique(format === 'intl' ? '+1' + d : (format === 'pretty' ? d.slice(0,3)+'-'+d.slice(3,6)+'-'+d.slice(6) : d));
+                }
+            });
+        } else if (country === 'UK') {
+            const matches = line.match(/(?:\+?44|0)[\s.-]*7(?:[\s.-]*\d){9}/g);
+            if (matches) matches.forEach(m => {
+                const d = m.replace(/\D/g, '');
+                if ((d.startsWith('07') && d.length === 11) || (d.startsWith('447') && d.length === 12)) {
+                    const core = d.startsWith('44') ? d.substring(2) : d.substring(1);
+                    addUnique(format === 'intl' ? '+44' + core : '0' + core);
+                }
+            });
+        } else if (country === 'AU') {
+            const matches = line.match(/(?:\+?61|0)[\s.-]*4(?:[\s.-]*\d){8}/g);
+            if (matches) matches.forEach(m => {
+                const d = m.replace(/\D/g, '');
+                if ((d.startsWith('04') && d.length === 10) || (d.startsWith('614') && d.length === 11)) {
+                    const core = d.startsWith('61') ? d.substring(2) : d.substring(1);
+                    addUnique(format === 'intl' ? '+61' + core : '0' + core);
+                }
+            });
+        } else {
+            const matches = line.match(/\+\d(?:[\s.-]*\d){7,14}/g);
+            if (matches) matches.forEach(m => {
+                const d = m.replace(/\D/g, '');
+                if (d.length >= 8 && d.length <= 15) addUnique(format === 'intl' ? '+' + d : d);
+            });
+        }
     }
 
     lastCleanedCount = cleanedList.length;
