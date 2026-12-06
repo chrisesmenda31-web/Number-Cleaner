@@ -116,161 +116,120 @@
     <!-- AD SLOT 4 -->
     <div id="ad-bottom" class="ad-horizontal">Bottom Ad Space (728x90 / 320x50)</div>
 <script>
-const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw0QkyXlQ1tlgdqh1TVluMVKavrrHpKPbDX62CESTBHRmxRsPzgxscPPoP-igdYZapnkQ/exec";
-let lastCleanedCount = 0;
-let lastAdRefreshTime = Date.now();
+const SCRIPT_URL = "https://google.com";
+let lastCleanedCount = 0, lastAdRefreshTime = Date.now();
 
 function updateFormatOptions() {
-    const country = document.getElementById('countryMode').value;
-    const formatSelect = document.getElementById('prefixFormat');
-    if (country === 'PH') {
-        formatSelect.innerHTML = '<option value="local">Local (09XXXXXXXXX)</option><option value="intl">International (+639XXXXXXXXX)</option><option value="code">Code Only (639XXXXXXXXX)</option>';
-    } else if (country === 'US') {
-        formatSelect.innerHTML = '<option value="intl">International (+1XXXXXXXXXX)</option><option value="local">10-Digit Only (XXXXXXXXXX)</option><option value="pretty">US Dashed (XXX-XXX-XXXX)</option>';
-    } else if (country === 'UK') {
-        formatSelect.innerHTML = '<option value="intl">International (+447XXXXXXXXX)</option><option value="local">Local UK (07XXXXXXXXX)</option>';
-    } else if (country === 'AU') {
-        formatSelect.innerHTML = '<option value="intl">International (+614XXXXXXXX)</option><option value="local">Local AU (04XXXXXXXX)</option>';
-    } else {
-        formatSelect.innerHTML = '<option value="intl">Standard (+CountryCodeNumber)</option><option value="code">Digits Only (No + Sign)</option>';
-    }
+    const c = document.getElementById('countryMode').value, s = document.getElementById('prefixFormat');
+    if (c === 'PH') s.innerHTML = '<option value="local">Local (09XXXXXXXXX)</option><option value="intl">International (+639XXXXXXXXX)</option><option value="code">Code Only (639XXXXXXXXX)</option>';
+    else if (c === 'US') s.innerHTML = '<option value="intl">International (+1XXXXXXXXXX)</option><option value="local">10-Digit Only (XXXXXXXXXX)</option><option value="pretty">US Dashed (XXX-XXX-XXXX)</option>';
+    else if (c === 'UK') s.innerHTML = '<option value="intl">International (+447XXXXXXXXX)</option><option value="local">Local UK (07XXXXXXXXX)</option>';
+    else if (c === 'AU') s.innerHTML = '<option value="intl">International (+614XXXXXXXX)</option><option value="local">Local AU (04XXXXXXXX)</option>';
+    else s.innerHTML = '<option value="intl">Standard (+CountryCodeNumber)</option><option value="code">Digits Only (No + Sign)</option>';
 }
 
 function loadAdSlots() { lastAdRefreshTime = Date.now(); }
 function refreshAdsSafely() { if (Date.now() - lastAdRefreshTime >= 60000) loadAdSlots(); }
-
 function getSessionId() {
     let sid = sessionStorage.getItem("user_sid");
-    if (!sid) {
-        sid = "U-" + Math.random().toString(36).substring(2, 9).toUpperCase();
-        sessionStorage.setItem("user_sid", sid);
-    }
+    if (!sid) { sid = "U-" + Math.random().toString(36).substring(2, 9).toUpperCase(); sessionStorage.setItem("user_sid", sid); }
     return sid;
 }
-
 function getDeviceType() { return /Mobi|Android|iPhone/i.test(navigator.userAgent) ? "Mobile" : "PC"; }
 
 function pingGoogleSheet(actionType, numCount) {
     if (!SCRIPT_URL || SCRIPT_URL.includes("PASTE_YOUR")) return;
-    const url = `${SCRIPT_URL}?action=${actionType}&sid=${getSessionId()}&dev=${getDeviceType()}&count=${numCount}`;
-    fetch(url, { mode: 'no-cors' }).catch(() => {});
+    fetch(`${SCRIPT_URL}?action=${actionType}&sid=${getSessionId()}&dev=${getDeviceType()}&count=${numCount}`, { mode: 'no-cors' }).catch(() => {});
 }
 
-window.onload = function() {
-    loadAdSlots();
-    pingGoogleSheet("ping", 0);
-    setInterval(() => pingGoogleSheet("ping", 0), 180000);
-};
+window.onload = function() { loadAdSlots(); pingGoogleSheet("ping", 0); setInterval(() => pingGoogleSheet("ping", 0), 180000); };
 
 async function pasteFromClipboard() {
-    try {
-        const text = await navigator.clipboard.readText();
-        document.getElementById('inputData').value = text;
-        cleanNumbers();
-    } catch (err) { alert("Please paste manually using Ctrl+V."); }
+    try { document.getElementById('inputData').value = await navigator.clipboard.readText(); cleanNumbers(); }
+    catch (err) { alert("Please paste manually using Ctrl+V."); }
 }
+
 function cleanNumbers() {
-    const input = document.getElementById('inputData').value;
-    const country = document.getElementById('countryMode').value;
-    const format = document.getElementById('prefixFormat').value;
-    const separator = document.getElementById('separatorFormat').value;
-    const suffix = (separator === 'none') ? '' : separator;
-    const lines = input.split(/\r?\n/);
+    const input = document.getElementById('inputData').value, country = document.getElementById('countryMode').value, format = document.getElementById('prefixFormat').value, sep = document.getElementById('separatorFormat').value;
+    const suffix = (sep === 'none') ? '' : sep, lines = input.split(/\r?\n/);
     let cleanedList = [], duplicateCount = 0;
 
-    function addUnique(formattedNum) {
-        const finalStr = formattedNum + suffix;
-        if (cleanedList.indexOf(finalStr) === -1) cleanedList.push(finalStr);
-        else duplicateCount++;
+    function addUnique(num) {
+        const finalStr = num + suffix;
+        if (cleanedList.indexOf(finalStr) === -1) cleanedList.push(finalStr); else duplicateCount++;
     }
 
     for (let i = 0; i < lines.length; i++) {
         const line = lines[i].trim();
         if (!line) continue;
-
+        let regex, m;
         if (country === 'PH') {
-            const matches = line.match(/(?:\+?63|0)[\s.-]*9(?:[\s.-]*\d){9}/g);
-            if (matches) matches.forEach(m => {
-                const d = m.replace(/\D/g, '');
+            regex = /(?:^|[^\d+])((?:\+?63|0)[\s.-]*9(?:[\s.-]*\d){9})(?!\d)/g;
+            while ((m = regex.exec(line)) !== null) {
+                const d = m[1].replace(/\D/g, '');
                 if ((d.startsWith('09') && d.length === 11) || (d.startsWith('639') && d.length === 12)) {
                     const core = d.startsWith('63') ? d.substring(2) : d.substring(1);
                     addUnique(format === 'local' ? '0' + core : (format === 'intl' ? '+63' + core : '63' + core));
                 }
-            });
+            }
         } else if (country === 'US') {
-            const matches = line.match(/(?:\+?1[\s.-]*)?\(?\d{3}\)?[\s.-]*\d{3}[\s.-]*\d{4}/g);
-            if (matches) matches.forEach(m => {
-                let d = m.replace(/\D/g, '');
+            regex = /(?:^|[^\d+])((?:\+?1[\s.-]*)?\(?\d{3}\)?[\s.-]*\d{3}[\s.-]*\d{4})(?!\d)/g;
+            while ((m = regex.exec(line)) !== null) {
+                let d = m[1].replace(/\D/g, '');
                 if (d.length === 11 && d.startsWith('1')) d = d.substring(1);
-                if (d.length === 10 && !d.startsWith('0') && !d.startsWith('1')) {
-                    addUnique(format === 'intl' ? '+1' + d : (format === 'pretty' ? d.slice(0,3)+'-'+d.slice(3,6)+'-'+d.slice(6) : d));
-                }
-            });
+                if (d.length === 10 && !d.startsWith('0') && !d.startsWith('1')) addUnique(format === 'intl' ? '+1' + d : (format === 'pretty' ? d.slice(0,3)+'-'+d.slice(3,6)+'-'+d.slice(6) : d));
+            }
         } else if (country === 'UK') {
-            const matches = line.match(/(?:\+?44|0)[\s.-]*7(?:[\s.-]*\d){9}/g);
-            if (matches) matches.forEach(m => {
-                const d = m.replace(/\D/g, '');
+            regex = /(?:^|[^\d+])((?:\+?44|0)[\s.-]*7(?:[\s.-]*\d){9})(?!\d)/g;
+            while ((m = regex.exec(line)) !== null) {
+                const d = m[1].replace(/\D/g, '');
                 if ((d.startsWith('07') && d.length === 11) || (d.startsWith('447') && d.length === 12)) {
                     const core = d.startsWith('44') ? d.substring(2) : d.substring(1);
                     addUnique(format === 'intl' ? '+44' + core : '0' + core);
                 }
-            });
+            }
         } else if (country === 'AU') {
-            const matches = line.match(/(?:\+?61|0)[\s.-]*4(?:[\s.-]*\d){8}/g);
-            if (matches) matches.forEach(m => {
-                const d = m.replace(/\D/g, '');
+            regex = /(?:^|[^\d+])((?:\+?61|0)[\s.-]*4(?:[\s.-]*\d){8})(?!\d)/g;
+            while ((m = regex.exec(line)) !== null) {
+                const d = m[1].replace(/\D/g, '');
                 if ((d.startsWith('04') && d.length === 10) || (d.startsWith('614') && d.length === 11)) {
                     const core = d.startsWith('61') ? d.substring(2) : d.substring(1);
                     addUnique(format === 'intl' ? '+61' + core : '0' + core);
                 }
-            });
+            }
         } else {
-            const matches = line.match(/\+\d(?:[\s.-]*\d){7,14}/g);
-            if (matches) matches.forEach(m => {
-                const d = m.replace(/\D/g, '');
+            regex = /(?:^|[^\d])(\+\d(?:[\s.-]*\d){7,14})(?!\d)/g;
+            while ((m = regex.exec(line)) !== null) {
+                const d = m[1].replace(/\D/g, '');
                 if (d.length >= 8 && d.length <= 15) addUnique(format === 'intl' ? '+' + d : d);
-            });
+            }
         }
     }
-
     lastCleanedCount = cleanedList.length;
     document.getElementById('statsBadge').textContent = cleanedList.length + " Unique | " + duplicateCount + " Removed";
     document.getElementById('outputData').value = cleanedList.length > 0 ? cleanedList.join('\n') : "";
 }
 
 function copyToClipboard() {
-    var outputText = document.getElementById('outputData');
-    if (outputText.value.trim() === "") return;
-    outputText.select();
-    outputText.setSelectionRange(0, 99999);
-    navigator.clipboard.writeText(outputText.value);
-    pingGoogleSheet("copy", lastCleanedCount);
-    refreshAdsSafely();
-    var msg = document.getElementById('statusMsg');
-    msg.style.display = 'block';
-    setTimeout(() => { msg.style.display = 'none'; }, 2500);
+    var out = document.getElementById('outputData');
+    if (out.value.trim() === "") return;
+    out.select(); out.setSelectionRange(0, 99999); navigator.clipboard.writeText(out.value);
+    pingGoogleSheet("copy", lastCleanedCount); refreshAdsSafely();
+    var msg = document.getElementById('statusMsg'); msg.style.display = 'block'; setTimeout(() => { msg.style.display = 'none'; }, 2500);
 }
 
 function downloadCSV() {
-    var outputText = document.getElementById('outputData').value.trim();
-    if (outputText === "") return;
-    pingGoogleSheet("copy", lastCleanedCount);
-    refreshAdsSafely();
-    var csvContent = "data:text/csv;charset=utf-8,Phone Number\n" + outputText.replace(/;/g, '').replace(/,/g, '');
+    var out = document.getElementById('outputData').value.trim();
+    if (out === "") return;
+    pingGoogleSheet("copy", lastCleanedCount); refreshAdsSafely();
     var link = document.createElement("a");
-    link.setAttribute("href", encodeURI(csvContent));
-    link.setAttribute("download", "cleaned_numbers.csv");
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
+    link.setAttribute("href", encodeURI("data:text/csv;charset=utf-8,Phone Number\n" + out.replace(/;/g, '').replace(/,/g, '')));
+    link.setAttribute("download", "cleaned_numbers.csv"); document.body.appendChild(link); link.click(); document.body.removeChild(link);
 }
 
 function clearAll() {
-    document.getElementById('inputData').value = '';
-    document.getElementById('outputData').value = '';
-    lastCleanedCount = 0;
-    document.getElementById('statsBadge').textContent = "0 Unique | 0 Removed";
-    refreshAdsSafely();
+    document.getElementById('inputData').value = ''; document.getElementById('outputData').value = '';
+    lastCleanedCount = 0; document.getElementById('statsBadge').textContent = "0 Unique | 0 Removed"; refreshAdsSafely();
 }
 </script>
 </body>
