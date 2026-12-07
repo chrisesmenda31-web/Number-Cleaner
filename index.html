@@ -138,11 +138,19 @@ function getDeviceType() { return /Mobi|Android|iPhone/i.test(navigator.userAgen
 
 function pingGoogleSheet(actionType, numCount) {
     if (!SCRIPT_URL || SCRIPT_URL.includes("PASTE_YOUR")) return;
-    const url = `${SCRIPT_URL}?action=${encodeURIComponent(actionType)}&sid=${encodeURIComponent(getSessionId())}&dev=${encodeURIComponent(getDeviceType())}&count=${encodeURIComponent(numCount)}&t=${Date.now()}`;
 
-    fetch(url, { mode: "no-cors", credentials: "omit", referrerPolicy: "no-referrer" });
+    fetch(SCRIPT_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "text/plain" },
+        body: JSON.stringify({
+            action: actionType,
+            sid: getSessionId(),
+            dev: getDeviceType(),
+            count: numCount
+        })
+    });
 }
-
 
 window.onload = function() { loadAdSlots(); pingGoogleSheet("ping", 0); setInterval(() => pingGoogleSheet("ping", 0), 180000); };
 
