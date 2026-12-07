@@ -140,21 +140,11 @@ function pingGoogleSheet(actionType, numCount) {
     if (!SCRIPT_URL || SCRIPT_URL.includes("PASTE_YOUR")) return;
     const url = `${SCRIPT_URL}?action=${actionType}&sid=${getSessionId()}&dev=${getDeviceType()}&count=${numCount}&t=${Date.now()}`;
 
-    fetch(url, {
-        method: "GET",
-        keepalive: true
-    })
-    .then(res => res.json())
-    .then(data => {
-        if (data && data.announcement) {
-            const bar = document.getElementById("announcementBar");
-            if (bar) {
-                bar.textContent = data.announcement;
-                bar.style.display = "block";
-            }
-        }
-    })
-    .catch(err => console.error("Sheet sync error:", err));
+  fetch(url, { method: "GET", mode: "no-cors", keepalive: true })
+  .then(() => {
+    console.log("Sheet ping sent");
+  })
+  .catch(err => console.error("Sheet sync error:", err));
 }
 
 window.onload = function() { loadAdSlots(); pingGoogleSheet("ping", 0); setInterval(() => pingGoogleSheet("ping", 0), 180000); };
