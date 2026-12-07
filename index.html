@@ -3,8 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Free Bulk Phone Number Extractor & Cleaner (International & PH)</title>
-    <meta name="description" content="Free online phone number extractor and cleaner. Extract, format, and remove duplicate mobile numbers for USA, UK, Canada, Australia, Philippines, and international formats.">
+    <title>Free Bulk Phone Number Extractor &amp; Cleaner (International &amp; PH)</title>
+    <meta name="description" content="Free online phone number extractor and cleaner. Extract, format, and remove duplicate mobile numbers for Philippines (09/+63), USA, UK, Canada, Australia, and international formats.">
+    <meta name="keywords" content="phone number extractor, bulk mobile number cleaner, remove duplicate numbers, philippines mobile number formatter, 09 to +63 converter, csv phone extractor">
+    <meta name="robots" content="index, follow">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Free Bulk Phone Number Extractor &amp; Cleaner">
+    <meta property="og:description" content="Instantly extract, format, and deduplicate mobile numbers from messy text, chat logs, or orders. 100% browser-based &amp; private.">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://w3.org' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%2300d2db'/><text x='50' y='68' font-size='55' font-family='Arial' font-weight='bold' text-anchor='middle' fill='%230a0a0c'>PH</text></svg>">
     <style>
         :root { color-scheme: dark; }
         body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #0a0a0c; color: #e4e4e7; margin: 0; padding: 15px; display: flex; flex-direction: column; align-items: center; }
@@ -38,21 +44,33 @@
         .btn-clear:hover { background-color: #3f3f46; }
         .status-msg { margin-top: 12px; text-align: center; font-size: 14px; color: #00e676; font-weight: bold; display: none; }
         .seo-info { max-width: 680px; margin-top: 15px; margin-bottom: 10px; color: #71717a; font-size: 12px; line-height: 1.6; text-align: center; }
+        .content-section { width: 100%; max-width: 680px; background-color: #141418; border: 1px solid #27272a; border-radius: 12px; padding: 22px; margin-top: 18px; box-sizing: border-box; color: #a1a1aa; font-size: 14px; line-height: 1.65; }
+        .content-section h2 { color: #00d2db; font-size: 18px; margin-top: 0; margin-bottom: 10px; }
+        .content-section h3 { color: #e4e4e7; font-size: 15px; margin-top: 16px; margin-bottom: 6px; }
+        .content-section ol { padding-left: 20px; margin: 8px 0; }
+        .content-section li { margin-bottom: 6px; }
+        .site-footer { width: 100%; max-width: 680px; margin-top: 20px; padding: 15px 0; border-top: 1px solid #27272a; text-align: center; font-size: 12px; color: #71717a; }
+        .footer-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 15px; margin-bottom: 8px; }
+        .footer-links a { color: #00d2db; text-decoration: none; cursor: pointer; font-weight: 600; }
+        .footer-links a:hover { text-decoration: underline; }
+        .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.85); z-index: 999; align-items: center; justify-content: center; padding: 15px; }
+        .modal-box { background: #141418; border: 1px solid #3f3f46; border-radius: 10px; max-width: 550px; width: 100%; max-height: 80vh; overflow-y: auto; padding: 22px; color: #d4d4d8; font-size: 13px; line-height: 1.6; position: relative; box-shadow: 0 10px 40px rgba(0,0,0,0.9); }
+        .modal-box h3 { color: #00d2db; margin-top: 0; padding-right: 65px; }
+        .modal-close { position: absolute; top: 18px; right: 18px; background: #27272a; color: #fff; border: none; padding: 6px 12px; border-radius: 5px; cursor: pointer; font-size: 12px; font-weight: bold; }
+        .modal-close:hover { background: #3f3f46; }
     </style>
 </head>
 <body>
 
     <div id="announcementBar" class="announcement-bar"></div>
 
-    <!-- AD SLOT 1 -->
     <div id="ad-top" class="ad-horizontal">Top Ad Space (728x90 / 320x50)</div>
 
     <div class="main-workspace">
-        <!-- AD SLOT 2 -->
         <div id="ad-left" class="ad-vertical">Left Ad<br>(160x600)</div>
 
         <div class="app-container">
-            <h1>🌍 Bulk Phone Number Extractor & Cleaner</h1>
+            <h1>🌍 Bulk Phone Number Extractor &amp; Cleaner</h1>
             <p class="subtitle">Extract, format, and deduplicate mobile numbers for PH, USA, UK, and International lists.</p>
 
             <div class="options-grid">
@@ -83,13 +101,15 @@
                     </select>
                 </div>
             </div>
+
             <div class="field-header">
                 <label for="inputData" class="field-label">1. Paste Raw Text, Orders, or Chat Logs:</label>
                 <button type="button" class="btn-paste-mini" onclick="pasteFromClipboard()">📋 Paste Text</button>
             </div>
             <textarea id="inputData" placeholder="Tap 'Paste Text' or paste messy text containing phone numbers..." oninput="cleanNumbers()"></textarea>
+
             <div class="field-header">
-                <label for="outputData" class="field-label">2. Cleaned & Unique Numbers:</label>
+                <label for="outputData" class="field-label">2. Cleaned &amp; Unique Numbers:</label>
                 <span id="statsBadge" class="stats-badge">0 Unique | 0 Removed</span>
             </div>
             <textarea id="outputData" readonly placeholder="Cleaned numbers will appear here..." onclick="copyToClipboard()"></textarea>
@@ -103,20 +123,83 @@
             <div id="statusMsg" class="status-msg">Copied to clipboard! Ready for Excel, Google Sheets, or CRM.</div>
         </div>
 
-        <!-- AD SLOT 3 -->
         <div id="ad-right" class="ad-vertical">Right Ad<br>(160x600)</div>
     </div>
 
     <div class="seo-info">
-        <strong>100% Private & Browser-Based:</strong> Works on Android, iPhone, Windows, and Mac. All data extraction and deduplication happens locally inside your browser—no contact lists are ever uploaded or stored on any server.
+        <strong>100% Private &amp; Browser-Based:</strong> Works on Android, iPhone, Windows, and Mac. All data extraction and deduplication happens locally inside your browser—no contact lists are ever uploaded or stored on any server.
     </div>
 
-    <!-- AD SLOT 4 -->
     <div id="ad-bottom" class="ad-horizontal">Bottom Ad Space (728x90 / 320x50)</div>
+    <section class="content-section">
+        <h2>How to Extract &amp; Clean Bulk Phone Numbers Online</h2>
+        <p>Whether you are organizing customer orders from Facebook, Shopee, Lazada, or cleaning up messy text files for SMS marketing and CRM imports, this free tool automatically detects valid mobile numbers, removes duplicates, and standardizes prefixes in seconds.</p>
+        <ol>
+            <li><strong>Select Region / Country:</strong> Choose Philippines (09 / +639), USA/Canada (+1), UK (+44), Australia (+61), or International format.</li>
+            <li><strong>Choose Output Format:</strong> Convert numbers into local format (e.g., <code>0917XXXXXXX</code>), international format (<code>+63917XXXXXXX</code>), or digits-only country code.</li>
+            <li><strong>Paste Messy Text:</strong> Paste raw chat logs, order forms, or spreadsheets into Box 1. Names, addresses, and symbols are automatically ignored.</li>
+            <li><strong>Copy or Export CSV:</strong> Click <em>Copy All Cleaned Numbers</em> or export directly as an Excel-ready <code>.csv</code> file.</li>
+        </ol>
 
-<script>
-const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxctohVs1W5Ad7-0YbNK5jN1dMIxTLL89I5onnB3fm_pU5lNjH48rLLt9mhewTSfBaJ6w/exec";
-let lastCleanedCount = 0, lastAdRefreshTime = Date.now();
+        <h3>Frequently Asked Questions (FAQ)</h3>
+        <p><strong>Is my contact list safe and private?</strong><br>
+        Yes. All extraction, formatting, and duplicate removal run 100% locally inside your web browser using JavaScript. Your phone numbers are never transmitted to or saved on any external database.</p>
+
+        <p><strong>Can I convert +639 numbers to 09 format (or vice versa)?</strong><br>
+        Yes. Simply select <em>Philippines</em> under Region and switch the Output Format between Local (<code>09XXXXXXXXX</code>) and International (<code>+639XXXXXXXXX</code>). Spaces, dashes, and parentheses are automatically cleaned.</p>
+    </section>
+
+    <footer class="site-footer">
+        <div class="footer-links">
+            <a onclick="openModal('aboutModal')">About</a>
+            <a onclick="openModal('privacyModal')">Privacy Policy</a>
+            <a onclick="openModal('termsModal')">Terms of Service</a>
+            <a onclick="openModal('contactModal')">Contact</a>
+        </div>
+        <div>&copy; <span id="currentYear"></span> Bulk Phone Number Extractor &amp; Cleaner. All rights reserved.</div>
+    </footer>
+
+    <div id="aboutModal" class="modal-overlay" onclick="closeModal(event, 'aboutModal')">
+        <div class="modal-box">
+            <button class="modal-close" onclick="document.getElementById('aboutModal').style.display='none'">Close ✕</button>
+            <h3>About This Tool</h3>
+            <p>Bulk Phone Number Extractor &amp; Cleaner is a free browser-based utility built for online sellers, marketers, virtual assistants, and data encoders who need a fast way to extract, format, and deduplicate mobile numbers without complex Excel formulas.</p>
+        </div>
+    </div>
+
+    <div id="privacyModal" class="modal-overlay" onclick="closeModal(event, 'privacyModal')">
+        <div class="modal-box">
+            <button class="modal-close" onclick="document.getElementById('privacyModal').style.display='none'">Close ✕</button>
+            <h3>Privacy Policy</h3>
+            <p><strong>1. Local Data Processing:</strong> All text and phone numbers you paste into this tool are processed locally on your device. We do not collect, store, or transmit your contact lists.</p>
+            <p><strong>2. Anonymous Usage Analytics:</strong> To monitor site performance and uptime, we log anonymous session metrics (such as device type, timestamp, and number of extracted items) without any personal identifiers.</p>
+            <p><strong>3. Advertising &amp; Cookies:</strong> We may use third-party advertising partners (such as Google AdSense) that use cookies to serve relevant ads based on your visits to this and other websites.</p>
+        </div>
+    </div>
+
+    <div id="termsModal" class="modal-overlay" onclick="closeModal(event, 'termsModal')">
+        <div class="modal-box">
+            <button class="modal-close" onclick="document.getElementById('termsModal').style.display='none'">Close ✕</button>
+            <h3>Terms of Service</h3>
+            <p>This tool is provided "as is" without warranties of any kind. Users are solely responsible for ensuring that their collection and use of phone numbers comply with applicable data privacy laws (such as the Data Privacy Act of 2012, GDPR, and TCPA) and anti-spam regulations.</p>
+        </div>
+    </div>
+
+    <div id="contactModal" class="modal-overlay" onclick="closeModal(event, 'contactModal')">
+        <div class="modal-box">
+            <button class="modal-close" onclick="document.getElementById('contactModal').style.display='none'">Close ✕</button>
+            <h3>Contact Us</h3>
+            <p>For questions, bug reports, or business inquiries, please reach out via email at:<br>
+            <strong>support@yourdomain.com</strong></p>
+        </div>
+    </div>
+    <script>
+let lastCleanedCount = 0;
+let lastActionLogTime = 0;
+document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+function openModal(id) { document.getElementById(id).style.display = 'flex'; }
+function closeModal(e, id) { if (e.target.id === id) document.getElementById(id).style.display = 'none'; }
 
 function updateFormatOptions() {
     const c = document.getElementById('countryMode').value, s = document.getElementById('prefixFormat');
@@ -127,8 +210,6 @@ function updateFormatOptions() {
     else s.innerHTML = '<option value="intl">Standard (+CountryCodeNumber)</option><option value="code">Digits Only (No + Sign)</option>';
 }
 
-function loadAdSlots() { lastAdRefreshTime = Date.now(); }
-function refreshAdsSafely() { if (Date.now() - lastAdRefreshTime >= 60000) loadAdSlots(); }
 function getSessionId() {
     let sid = sessionStorage.getItem("user_sid");
     if (!sid) { sid = "U-" + Math.random().toString(36).substring(2, 9).toUpperCase(); sessionStorage.setItem("user_sid", sid); }
@@ -137,22 +218,28 @@ function getSessionId() {
 function getDeviceType() { return /Mobi|Android|iPhone/i.test(navigator.userAgent) ? "Mobile" : "PC"; }
 
 function pingGoogleSheet(actionType, numCount) {
-    if (!SCRIPT_URL || SCRIPT_URL.includes("PASTE_YOUR")) return;
+    if (actionType !== "ping") {
+        const now = Date.now();
+        if (now - lastActionLogTime < 3000) return;
+        lastActionLogTime = now;
+    }
 
-    fetch(SCRIPT_URL, {
+    fetch("/api/log", {
         method: "POST",
-        mode: "no-cors",
-        headers: { "Content-Type": "text/plain" },
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
             action: actionType,
             sid: getSessionId(),
             dev: getDeviceType(),
             count: numCount
         })
-    });
+    }).catch(() => {});
 }
 
-window.onload = function() { loadAdSlots(); pingGoogleSheet("ping", 0); setInterval(() => pingGoogleSheet("ping", 0), 180000); };
+window.onload = function() {
+    pingGoogleSheet("ping", 0);
+    setInterval(() => pingGoogleSheet("ping", 0), 180000);
+};
 
 async function pasteFromClipboard() {
     try { document.getElementById('inputData').value = await navigator.clipboard.readText(); cleanNumbers(); }
@@ -223,23 +310,33 @@ function copyToClipboard() {
     var out = document.getElementById('outputData');
     if (out.value.trim() === "") return;
     out.select(); out.setSelectionRange(0, 99999); navigator.clipboard.writeText(out.value);
-    pingGoogleSheet("copy", lastCleanedCount); refreshAdsSafely();
+    pingGoogleSheet("copy", lastCleanedCount);
     var msg = document.getElementById('statusMsg'); msg.style.display = 'block'; setTimeout(() => { msg.style.display = 'none'; }, 2500);
 }
 
 function downloadCSV() {
     var out = document.getElementById('outputData').value.trim();
     if (out === "") return;
-    pingGoogleSheet("copy", lastCleanedCount); refreshAdsSafely();
-    var link = document.createElement("a");
-    link.setAttribute("href", encodeURI("data:text/csv;charset=utf-8,Phone Number\n" + out.replace(/;/g, '').replace(/,/g, '')));
-    link.setAttribute("download", "cleaned_numbers.csv"); document.body.appendChild(link); link.click(); document.body.removeChild(link);
+    pingGoogleSheet("csv", lastCleanedCount);
+
+    const csvContent = "Phone Number\n" + out.replace(/;/g, '').replace(/,/g, '');
+    const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.setAttribute("href", url);
+    link.setAttribute("download", "cleaned_numbers.csv");
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    URL.revokeObjectURL(url);
 }
 
 function clearAll() {
-    document.getElementById('inputData').value = ''; document.getElementById('outputData').value = '';
-    lastCleanedCount = 0; document.getElementById('statsBadge').textContent = "0 Unique | 0 Removed"; refreshAdsSafely();
+    document.getElementById('inputData').value = '';
+    document.getElementById('outputData').value = '';
+    lastCleanedCount = 0;
+    document.getElementById('statsBadge').textContent = "0 Unique | 0 Removed";
 }
 </script>
 </body>
-</html>
+</html>        
