@@ -88,7 +88,6 @@
                 <button type="button" class="btn-paste-mini" onclick="pasteFromClipboard()">📋 Paste Text</button>
             </div>
             <textarea id="inputData" placeholder="Tap 'Paste Text' or paste messy text containing phone numbers..." oninput="cleanNumbers()"></textarea>
-            
             <div class="field-header">
                 <label for="outputData" class="field-label">2. Cleaned & Unique Numbers:</label>
                 <span id="statsBadge" class="stats-badge">0 Unique | 0 Removed</span>
@@ -114,8 +113,9 @@
 
     <!-- AD SLOT 4 -->
     <div id="ad-bottom" class="ad-horizontal">Bottom Ad Space (728x90 / 320x50)</div>
+
 <script>
-const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw0QkyXlQ1tlgdqh1TVluMVKavrrHpKPbDX62CESTBHRmxRsPzgxscPPoP-igdYZapnkQ/exec";
+const SCRIPT_URL = "https://google.com";
 let lastCleanedCount = 0, lastAdRefreshTime = Date.now();
 
 function updateFormatOptions() {
@@ -138,14 +138,23 @@ function getDeviceType() { return /Mobi|Android|iPhone/i.test(navigator.userAgen
 
 function pingGoogleSheet(actionType, numCount) {
     if (!SCRIPT_URL || SCRIPT_URL.includes("PASTE_YOUR")) return;
-    let iframe = document.getElementById("gs_tracker_frame");
-    if (!iframe) {
-        iframe = document.createElement("iframe");
-        iframe.id = "gs_tracker_frame";
-        iframe.style.display = "none";
-        document.body.appendChild(iframe);
-    }
-    iframe.src = `${SCRIPT_URL}?action=${actionType}&sid=${getSessionId()}&dev=${getDeviceType()}&count=${numCount}&t=${Date.now()}`;
+    const url = `${SCRIPT_URL}?action=${actionType}&sid=${getSessionId()}&dev=${getDeviceType()}&count=${numCount}&t=${Date.now()}`;
+
+    fetch(url, {
+        method: "GET",
+        keepalive: true
+    })
+    .then(res => res.json())
+    .then(data => {
+        if (data && data.announcement) {
+            const bar = document.getElementById("announcementBar");
+            if (bar) {
+                bar.textContent = data.announcement;
+                bar.style.display = "block";
+            }
+        }
+    })
+    .catch(err => console.error("Sheet sync error:", err));
 }
 
 window.onload = function() { loadAdSlots(); pingGoogleSheet("ping", 0); setInterval(() => pingGoogleSheet("ping", 0), 180000); };
