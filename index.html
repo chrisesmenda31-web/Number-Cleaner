@@ -140,9 +140,9 @@ function pingGoogleSheet(actionType, numCount) {
     if (!SCRIPT_URL || SCRIPT_URL.includes("PASTE_YOUR")) return;
     const url = `${SCRIPT_URL}?action=${encodeURIComponent(actionType)}&sid=${encodeURIComponent(getSessionId())}&dev=${encodeURIComponent(getDeviceType())}&count=${encodeURIComponent(numCount)}&t=${Date.now()}`;
 
-    const img = new Image();
-    img.src = url;
+    fetch(url, { mode: "no-cors", credentials: "omit", referrerPolicy: "no-referrer" });
 }
+
 
 window.onload = function() { loadAdSlots(); pingGoogleSheet("ping", 0); setInterval(() => pingGoogleSheet("ping", 0), 180000); };
 
