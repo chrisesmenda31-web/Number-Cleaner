@@ -4,29 +4,48 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Free Bulk Phone Number Extractor &amp; Cleaner (International &amp; PH)</title>
-    <meta name="description" content="Free online phone number extractor and cleaner. Extract, format, and remove duplicate mobile numbers for Philippines (09/+63), USA, UK, Canada, Australia, and international formats.">
-    <meta name="keywords" content="phone number extractor, bulk mobile number cleaner, remove duplicate numbers, philippines mobile number formatter, 09 to +63 converter, csv phone extractor">
+    <meta name="description" content="Free online phone number extractor and cleaner. Extract, format, filter by keyword, and remove duplicate mobile numbers for Philippines (09/+63), USA, UK, Canada, Australia, and international formats.">
+    <meta name="keywords" content="phone number extractor, bulk mobile number cleaner, remove duplicate numbers, philippines mobile number formatter, 09 to +63 converter, csv phone extractor, filter phone numbers">
     <meta name="robots" content="index, follow">
     <meta property="og:type" content="website">
     <meta property="og:title" content="Free Bulk Phone Number Extractor &amp; Cleaner">
-    <meta property="og:description" content="Instantly extract, format, and deduplicate mobile numbers from messy text, chat logs, or orders. 100% browser-based &amp; private.">
+    <meta property="og:description" content="Instantly extract, format, filter, and deduplicate mobile numbers from messy text, chat logs, or orders. 100% browser-based &amp; private.">
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://w3.org' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%2300d2db'/><text x='50' y='68' font-size='55' font-family='Arial' font-weight='bold' text-anchor='middle' fill='%230a0a0c'>PH</text></svg>">
     <style>
         :root { color-scheme: dark; }
         body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #0a0a0c; color: #e4e4e7; margin: 0; padding: 15px; display: flex; flex-direction: column; align-items: center; }
         .announcement-bar { width: 100%; max-width: 728px; background-color: #00d2db; color: #0a0a0c; font-weight: bold; text-align: center; padding: 8px 12px; border-radius: 6px; margin-bottom: 10px; font-size: 13px; display: none; box-sizing: border-box; }
-        .ad-horizontal { width: 100%; max-width: 728px; height: 90px; background-color: #111115; border: 1px dashed #2a2a32; border-radius: 8px; display: flex; align-items: center; justify-content: center; color: #52525b; font-size: 13px; margin: 8px 0; overflow: hidden; }
-        @media (max-width: 768px) { .ad-horizontal { max-width: 320px; height: 50px; font-size: 11px; } }
+        
+        /* ADSENSE CONTAINERS: Nakatago muna (display: none) habang wala pang AdSense approval. Palitan ng display: flex kapag approved na. */
+        .ad-horizontal { width: 100%; max-width: 728px; min-height: 90px; height: auto; background-color: #111115; border: 1px dashed #2a2a32; border-radius: 8px; display: none; align-items: center; justify-content: center; color: #52525b; font-size: 13px; margin: 14px auto; overflow: hidden; }
+        @media (max-width: 768px) { .ad-horizontal { max-width: 320px; min-height: 50px; height: auto; font-size: 11px; } }
         .main-workspace { display: flex; justify-content: center; align-items: flex-start; gap: 20px; width: 100%; max-width: 1120px; margin: 8px 0; }
-        .ad-vertical { width: 160px; height: 600px; background-color: #111115; border: 1px dashed #2a2a32; border-radius: 8px; display: flex; align-items: center; justify-content: center; text-align: center; color: #52525b; font-size: 13px; flex-shrink: 0; position: sticky; top: 20px; overflow: hidden; }
-        @media (max-width: 1050px) { .ad-vertical { display: none; } }
+        .ad-vertical { width: 160px; height: 600px; background-color: #111115; border: 1px dashed #2a2a32; border-radius: 8px; display: none; align-items: center; justify-content: center; text-align: center; color: #52525b; font-size: 13px; flex-shrink: 0; position: sticky; top: 20px; overflow: hidden; }
+        @media (max-width: 1050px) { .ad-vertical { display: none !important; } }
+
         .app-container { background-color: #141418; padding: 22px; border-radius: 12px; box-shadow: 0 8px 30px rgba(0,0,0,0.8); width: 100%; max-width: 680px; border: 1px solid #27272a; box-sizing: border-box; }
         h1 { color: #00d2db; font-size: 23px; margin-top: 0; margin-bottom: 5px; text-align: center; font-weight: 800; }
         .subtitle { text-align: center; color: #71717a; font-size: 13px; margin-bottom: 18px; }
-        .options-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; background-color: #0e0e11; padding: 12px; border-radius: 8px; border: 1px solid #27272a; margin-bottom: 15px; }
+        .options-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; background-color: #0e0e11; padding: 12px; border-radius: 8px; border: 1px solid #27272a; margin-bottom: 12px; }
         .option-item label { display: block; font-size: 12px; color: #a1a1aa; margin-bottom: 5px; font-weight: bold; }
         select { width: 100%; padding: 10px; background-color: #1c1c21; color: #f4f4f5; border: 1px solid #3f3f46; border-radius: 5px; font-size: 14px; box-sizing: border-box; }
         select:focus { border-color: #00d2db; outline: none; }
+
+        /* SMART KEYWORD FILTER BAR */
+        .filter-box { background-color: #0e0e11; padding: 10px 12px; border-radius: 8px; border: 1px solid #27272a; margin-bottom: 15px; }
+        .filter-label { display: block; font-size: 12px; color: #a1a1aa; margin-bottom: 6px; font-weight: bold; }
+        .filter-input-row { display: flex; gap: 8px; }
+        .filter-input-row input { flex: 1; padding: 8px 10px; background-color: #1c1c21; color: #f4f4f5; border: 1px solid #3f3f46; border-radius: 5px; font-size: 13px; box-sizing: border-box; }
+        .filter-input-row input:focus { border-color: #00d2db; outline: none; }
+        .btn-add-word { background-color: #27272a; color: #00d2db; border: 1px solid #3f3f46; padding: 8px 14px; border-radius: 5px; font-size: 13px; font-weight: bold; cursor: pointer; white-space: nowrap; }
+        .btn-add-word:hover { background-color: #3f3f46; }
+        .keyword-chips { display: none; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+        .chip { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 14px; font-size: 12px; font-weight: bold; cursor: pointer; user-select: none; border: 1px solid transparent; transition: all 0.15s; }
+        .chip.active { background-color: rgba(239, 68, 68, 0.18); color: #f87171; border-color: rgba(239, 68, 68, 0.45); }
+        .chip.inactive { background-color: #1c1c21; color: #71717a; border-color: #27272a; text-decoration: line-through; }
+        .chip-del { font-size: 11px; padding: 0 2px; opacity: 0.8; }
+        .chip-del:hover { opacity: 1; color: #fff; }
+
         .field-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; gap: 8px; }
         .field-label { font-weight: bold; color: #a1a1aa; font-size: 14px; }
         .btn-paste-mini { background-color: #00d2db; color: #0a0a0c; border: none; padding: 6px 12px; border-radius: 5px; font-size: 12px; font-weight: bold; cursor: pointer; }
@@ -75,14 +94,6 @@
 
             <div class="options-grid">
                 <div class="option-item">
-                    <label for="countryMode">Region / Country:</label>
-                    <select id="countryMode" onchange="updateFormatOptions(); cleanNumbers();">
-                        <option value="PH">🇵🇭 Philippines (09 / +639)</option>
-                        <option value="US">🇺🇸 USA / Canada (+1)</option>
-                        <option value="UK">🇬🇧 United Kingdom (+44)</option>
-                        <option value="AU">🇦🇺 Australia (+61)</option>
-                        <option value="INTL">🌐 All International (+Code)</option>
-                    </select>
                 </div>
                 <div class="option-item">
                     <label for="prefixFormat">Output Format:</label>
@@ -100,6 +111,16 @@
                         <option value=",">Comma (,)</option>
                     </select>
                 </div>
+            </div>
+
+            <!-- SMART KEYWORD EXCLUSION FILTER -->
+            <div class="filter-box">
+                <label for="excludeWordInput" class="filter-label">Ignore Lines With Keyword (Optional):</label>
+                <div class="filter-input-row">
+                    <input type="text" id="excludeWordInput" placeholder="e.g. Completed, Paid, Cancelled..." onkeydown="if(event.key==='Enter'){event.preventDefault(); addExcludeWord();}">
+                    <button type="button" class="btn-add-word" onclick="addExcludeWord()">+ Add</button>
+                </div>
+                <div id="keywordChips" class="keyword-chips"></div>
             </div>
 
             <div class="field-header">
@@ -133,10 +154,10 @@
     <div id="ad-bottom" class="ad-horizontal">Bottom Ad Space (728x90 / 320x50)</div>
     <section class="content-section">
         <h2>How to Extract &amp; Clean Bulk Phone Numbers Online</h2>
-        <p>Whether you are organizing customer orders from Facebook, Shopee, Lazada, or cleaning up messy text files for SMS marketing and CRM imports, this free tool automatically detects valid mobile numbers, removes duplicates, and standardizes prefixes in seconds.</p>
+        <p>Whether you are organizing customer orders from Facebook, Shopee, Lazada, or cleaning up messy text files for SMS marketing and CRM imports, this free tool automatically detects valid mobile numbers, filters out unwanted status lines, removes duplicates, and standardizes prefixes in seconds.</p>
         <ol>
-            <li><strong>Select Region / Country:</strong> Choose Philippines (09 / +639), USA/Canada (+1), UK (+44), Australia (+61), or International format.</li>
-            <li><strong>Choose Output Format:</strong> Convert numbers into local format (e.g., <code>0917XXXXXXX</code>), international format (<code>+63917XXXXXXX</code>), or digits-only country code.</li>
+            <li><strong>Select Region &amp; Format:</strong> Choose Philippines (09 / +639), USA/Canada (+1), UK (+44), Australia (+61), or International format, and pick Local or International output.</li>
+            <li><strong>Filter Out Status Words (Optional):</strong> Add keywords like <code>Completed</code>, <code>Paid</code>, or <code>Cancelled</code> to automatically skip phone numbers on those lines. Your saved keywords stay stored privately in your browser.</li>
             <li><strong>Paste Messy Text:</strong> Paste raw chat logs, order forms, or spreadsheets into Box 1. Names, addresses, and symbols are automatically ignored.</li>
             <li><strong>Copy or Export CSV:</strong> Click <em>Copy All Cleaned Numbers</em> or export directly as an Excel-ready <code>.csv</code> file.</li>
         </ol>
@@ -144,6 +165,9 @@
         <h3>Frequently Asked Questions (FAQ)</h3>
         <p><strong>Is my contact list safe and private?</strong><br>
         Yes. All extraction, formatting, and duplicate removal run 100% locally inside your web browser using JavaScript. Your phone numbers are never transmitted to or saved on any external database.</p>
+
+        <p><strong>How does the Keyword Exclusion Filter work?</strong><br>
+        If your raw text includes order or payment statuses (such as <em>Completed</em> or <em>Refunded</em>), you can add those words to the ignore list. Any line containing an active keyword will be skipped automatically, and your custom keyword list is saved locally in your browser for future use.</p>
 
         <p><strong>Can I convert +639 numbers to 09 format (or vice versa)?</strong><br>
         Yes. Simply select <em>Philippines</em> under Region and switch the Output Format between Local (<code>09XXXXXXXXX</code>) and International (<code>+639XXXXXXXXX</code>). Spaces, dashes, and parentheses are automatically cleaned.</p>
@@ -184,7 +208,6 @@
             <p>This tool is provided "as is" without warranties of any kind. Users are solely responsible for ensuring that their collection and use of phone numbers comply with applicable data privacy laws (such as the Data Privacy Act of 2012, GDPR, and TCPA) and anti-spam regulations.</p>
         </div>
     </div>
-
     <div id="contactModal" class="modal-overlay" onclick="closeModal(event, 'contactModal')">
         <div class="modal-box">
             <button class="modal-close" onclick="document.getElementById('contactModal').style.display='none'">Close ✕</button>
@@ -193,13 +216,101 @@
             <strong>support@yourdomain.com</strong></p>
         </div>
     </div>
-    <script>
+
+<script>
 let lastCleanedCount = 0;
 let lastActionLogTime = 0;
+let excludeKeywords = [];
+
 document.getElementById('currentYear').textContent = new Date().getFullYear();
 
 function openModal(id) { document.getElementById(id).style.display = 'flex'; }
 function closeModal(e, id) { if (e.target.id === id) document.getElementById(id).style.display = 'none'; }
+
+/* KEYWORD FILTER WITH LOCALSTORAGE */
+function loadSavedKeywords() {
+    try {
+        const saved = localStorage.getItem("cleaner_exclude_words");
+        if (saved) {
+            excludeKeywords = JSON.parse(saved);
+        }
+    } catch (e) {
+        excludeKeywords = [];
+    }
+    renderKeywordChips();
+}
+
+function saveKeywords() {
+    try {
+        localStorage.setItem("cleaner_exclude_words", JSON.stringify(excludeKeywords));
+    } catch (e) {}
+}
+
+function addExcludeWord() {
+    const input = document.getElementById('excludeWordInput');
+    const raw = input.value.trim();
+    if (!raw) return;
+
+    const words = raw.split(',').map(w => w.trim()).filter(w => w.length > 0);
+    words.forEach(word => {
+        const exists = excludeKeywords.some(item => item.word.toLowerCase() === word.toLowerCase());
+        if (!exists) {
+            excludeKeywords.push({ word: word, active: true });
+        }
+    });
+
+    input.value = '';
+    saveKeywords();
+    renderKeywordChips();
+    cleanNumbers();
+}
+
+function toggleKeyword(index) {
+    excludeKeywords[index].active = !excludeKeywords[index].active;
+    saveKeywords();
+    renderKeywordChips();
+    cleanNumbers();
+}
+
+function deleteKeyword(e, index) {
+    e.stopPropagation();
+    excludeKeywords.splice(index, 1);
+    saveKeywords();
+    renderKeywordChips();
+    cleanNumbers();
+}
+
+function renderKeywordChips() {
+    const container = document.getElementById('keywordChips');
+    if (!excludeKeywords || excludeKeywords.length === 0) {
+        container.style.display = 'none';
+        container.innerHTML = '';
+        return;
+    }
+
+    container.style.display = 'flex';
+    container.innerHTML = '';
+
+    excludeKeywords.forEach((item, idx) => {
+        const chip = document.createElement('span');
+        chip.className = 'chip ' + (item.active ? 'active' : 'inactive');
+        chip.title = item.active ? 'Click to temporarily include this word' : 'Click to ignore lines with this word';
+        chip.onclick = () => toggleKeyword(idx);
+
+        const label = document.createElement('span');
+        label.textContent = (item.active ? '🚫 ' : '⚪ ') + item.word;
+
+        const delBtn = document.createElement('span');
+        delBtn.className = 'chip-del';
+        delBtn.textContent = '✕';
+        delBtn.title = 'Remove keyword';
+        delBtn.onclick = (e) => deleteKeyword(e, idx);
+
+        chip.appendChild(label);
+        chip.appendChild(delBtn);
+        container.appendChild(chip);
+    });
+}
 
 function updateFormatOptions() {
     const c = document.getElementById('countryMode').value, s = document.getElementById('prefixFormat');
@@ -209,7 +320,6 @@ function updateFormatOptions() {
     else if (c === 'AU') s.innerHTML = '<option value="intl">International (+614XXXXXXXX)</option><option value="local">Local AU (04XXXXXXXX)</option>';
     else s.innerHTML = '<option value="intl">Standard (+CountryCodeNumber)</option><option value="code">Digits Only (No + Sign)</option>';
 }
-
 function getSessionId() {
     let sid = sessionStorage.getItem("user_sid");
     if (!sid) { sid = "U-" + Math.random().toString(36).substring(2, 9).toUpperCase(); sessionStorage.setItem("user_sid", sid); }
@@ -237,6 +347,7 @@ function pingGoogleSheet(actionType, numCount) {
 }
 
 window.onload = function() {
+    loadSavedKeywords();
     pingGoogleSheet("ping", 0);
     setInterval(() => pingGoogleSheet("ping", 0), 180000);
 };
@@ -245,9 +356,19 @@ async function pasteFromClipboard() {
     try { document.getElementById('inputData').value = await navigator.clipboard.readText(); cleanNumbers(); }
     catch (err) { alert("Please paste manually using Ctrl+V."); }
 }
+
 function cleanNumbers() {
-    const input = document.getElementById('inputData').value, country = document.getElementById('countryMode').value, format = document.getElementById('prefixFormat').value, sep = document.getElementById('separatorFormat').value;
-    const suffix = (sep === 'none') ? '' : sep, lines = input.split(/\r?\n/);
+    const input = document.getElementById('inputData').value;
+    const country = document.getElementById('countryMode').value;
+    const format = document.getElementById('prefixFormat').value;
+    const sep = document.getElementById('separatorFormat').value;
+    const suffix = (sep === 'none') ? '' : sep;
+    const lines = input.split(/\r?\n/);
+
+    const activeExcludes = excludeKeywords
+        .filter(item => item.active)
+        .map(item => item.word.toLowerCase());
+
     let cleanedList = [], duplicateCount = 0;
 
     function addUnique(num) {
@@ -258,6 +379,14 @@ function cleanNumbers() {
     for (let i = 0; i < lines.length; i++) {
         const line = lines[i].trim();
         if (!line) continue;
+
+        /* SKIP LINE IF IT CONTAINS AN ACTIVE EXCLUDED KEYWORD */
+        if (activeExcludes.length > 0) {
+            const lowerLine = line.toLowerCase();
+            const isExcluded = activeExcludes.some(word => lowerLine.includes(word));
+            if (isExcluded) continue;
+        }
+
         let regex, m;
         if (country === 'PH') {
             regex = /(?:^|[^\d+])((?:\+?63|0)[\s.-]*9(?:[\s.-]*\d){9})(?!\d)/g;
@@ -319,7 +448,8 @@ function downloadCSV() {
     if (out === "") return;
     pingGoogleSheet("csv", lastCleanedCount);
 
-    const csvContent = "Phone Number\n" + out.replace(/;/g, '').replace(/,/g, '');
+    const cleanRows = out.split(/\r?\n/).map(line => line.replace(/[;,]+$/, '')).join('\n');
+    const csvContent = "Phone Number\n" + cleanRows;
     const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
     const url = URL.createObjectURL(blob);
     const link = document.createElement("a");
@@ -339,4 +469,4 @@ function clearAll() {
 }
 </script>
 </body>
-</html>        
+</html>
