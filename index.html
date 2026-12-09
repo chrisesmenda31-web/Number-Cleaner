@@ -384,64 +384,85 @@ function cleanNumbers() {
         if (cleanedList.indexOf(finalStr) === -1) cleanedList.push(finalStr); else duplicateCount++;
     }
 
+    function getRegex() {
+        if (country === 'PH') return /(?:^|[^\d+])((?:\+?63|0)[\s.-]*9(?:[\s.-]*\d){9})(?!\d)/g;
+        if (country === 'US') return /(?:^|[^\d+])((?:\+?1[\s.-]*)?\(?\d{3}\)?[\s.-]*\d{3}[\s.-]*\d{4})(?!\d)/g;
+        if (country === 'UK') return /(?:^|[^\d+])((?:\+?44|0)[\s.-]*7(?:[\s.-]*\d){9})(?!\d)/g;
+        if (country === 'AU') return /(?:^|[^\d+])((?:\+?61|0)[\s.-]*4(?:[\s.-]*\d){8})(?!\d)/g;
+        return /(?:^|[^\d])(\+\d(?:[\s.-]*\d){7,14})(?!\d)/g;
+    }
+
+    function formatMatch(rawMatch) {
+        const d = rawMatch.replace(/\D/g, '');
+        if (country === 'PH') {
+            if ((d.startsWith('09') && d.length === 11) || (d.startsWith('639') && d.length === 12)) {
+                const core = d.startsWith('63') ? d.substring(2) : d.substring(1);
+                return format === 'local' ? '0' + core : (format === 'intl' ? '+63' + core : '63' + core);
+            }
+        } else if (country === 'US') {
+            let us = (d.length === 11 && d.startsWith('1')) ? d.substring(1) : d;
+            if (us.length === 10 && !us.startsWith('0') && !us.startsWith('1')) {
+                return format === 'intl' ? '+1' + us : (format === 'pretty' ? us.slice(0,3)+'-'+us.slice(3,6)+'-'+us.slice(6) : us);
+            }
+        } else if (country === 'UK') {
+            if ((d.startsWith('07') && d.length === 11) || (d.startsWith('447') && d.length === 12)) {
+                const core = d.startsWith('44') ? d.substring(2) : d.substring(1);
+                return format === 'intl' ? '+44' + core : '0' + core;
+            }
+        } else if (country === 'AU') {
+            if ((d.startsWith('04') && d.length === 10) || (d.startsWith('614') && d.length === 11)) {
+                const core = d.startsWith('61') ? d.substring(2) : d.substring(1);
+                return format === 'intl' ? '+61' + core : '0' + core;
+            }
+        } else {
+            if (d.length >= 8 && d.length <= 15) return format === 'intl' ? '+' + d : d;
+        }
+        return null;
+    }
+
+    /* GROUP LINES INTO RECORD BLOCKS (EACH NUMBER STARTS A NEW BLOCK) */
+    let blocks = [];
+    let currentBlock = [];
+
     for (let i = 0; i < lines.length; i++) {
         const line = lines[i].trim();
         if (!line) continue;
 
-        /* SKIP LINE IF IT CONTAINS AN ACTIVE EXCLUDED KEYWORD */
+        const testRegex = getRegex();
+        const hasNumber = testRegex.test(line);
+
+        if (hasNumber && currentBlock.length > 0) {
+            blocks.push(currentBlock);
+            currentBlock = [line];
+        } else {
+            currentBlock.push(line);
+        }
+    }
+    if (currentBlock.length > 0) blocks.push(currentBlock);
+
+    /* PROCESS EACH RECORD BLOCK */
+    for (let b = 0; b < blocks.length; b++) {
+        const blockText = blocks[b].join('\n');
+
         if (activeExcludes.length > 0) {
-            const lowerLine = line.toLowerCase();
-            const isExcluded = activeExcludes.some(word => lowerLine.includes(word));
+            const lowerBlock = blockText.toLowerCase();
+            const isExcluded = activeExcludes.some(word => lowerBlock.includes(word));
             if (isExcluded) continue;
         }
 
-        let regex, m;
-        if (country === 'PH') {
-            regex = /(?:^|[^\d+])((?:\+?63|0)[\s.-]*9(?:[\s.-]*\d){9})(?!\d)/g;
-            while ((m = regex.exec(line)) !== null) {
-                const d = m[1].replace(/\D/g, '');
-                if ((d.startsWith('09') && d.length === 11) || (d.startsWith('639') && d.length === 12)) {
-                    const core = d.startsWith('63') ? d.substring(2) : d.substring(1);
-                    addUnique(format === 'local' ? '0' + core : (format === 'intl' ? '+63' + core : '63' + core));
-                }
-            }
-        } else if (country === 'US') {
-            regex = /(?:^|[^\d+])((?:\+?1[\s.-]*)?\(?\d{3}\)?[\s.-]*\d{3}[\s.-]*\d{4})(?!\d)/g;
-            while ((m = regex.exec(line)) !== null) {
-                let d = m[1].replace(/\D/g, '');
-                if (d.length === 11 && d.startsWith('1')) d = d.substring(1);
-                if (d.length === 10 && !d.startsWith('0') && !d.startsWith('1')) addUnique(format === 'intl' ? '+1' + d : (format === 'pretty' ? d.slice(0,3)+'-'+d.slice(3,6)+'-'+d.slice(6) : d));
-            }
-        } else if (country === 'UK') {
-            regex = /(?:^|[^\d+])((?:\+?44|0)[\s.-]*7(?:[\s.-]*\d){9})(?!\d)/g;
-            while ((m = regex.exec(line)) !== null) {
-                const d = m[1].replace(/\D/g, '');
-                if ((d.startsWith('07') && d.length === 11) || (d.startsWith('447') && d.length === 12)) {
-                    const core = d.startsWith('44') ? d.substring(2) : d.substring(1);
-                    addUnique(format === 'intl' ? '+44' + core : '0' + core);
-                }
-            }
-        } else if (country === 'AU') {
-            regex = /(?:^|[^\d+])((?:\+?61|0)[\s.-]*4(?:[\s.-]*\d){8})(?!\d)/g;
-            while ((m = regex.exec(line)) !== null) {
-                const d = m[1].replace(/\D/g, '');
-                if ((d.startsWith('04') && d.length === 10) || (d.startsWith('614') && d.length === 11)) {
-                    const core = d.startsWith('61') ? d.substring(2) : d.substring(1);
-                    addUnique(format === 'intl' ? '+61' + core : '0' + core);
-                }
-            }
-        } else {
-            regex = /(?:^|[^\d])(\+\d(?:[\s.-]*\d){7,14})(?!\d)/g;
-            while ((m = regex.exec(line)) !== null) {
-                const d = m[1].replace(/\D/g, '');
-                if (d.length >= 8 && d.length <= 15) addUnique(format === 'intl' ? '+' + d : d);
-            }
+        const regex = getRegex();
+        let m;
+        while ((m = regex.exec(blockText)) !== null) {
+            const formatted = formatMatch(m[1]);
+            if (formatted) addUnique(formatted);
         }
     }
+
     lastCleanedCount = cleanedList.length;
     document.getElementById('statsBadge').textContent = cleanedList.length + " Unique | " + duplicateCount + " Removed";
     document.getElementById('outputData').value = cleanedList.length > 0 ? cleanedList.join('\n') : "";
 }
+
 
 function copyToClipboard() {
     var out = document.getElementById('outputData');
