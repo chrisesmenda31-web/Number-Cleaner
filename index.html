@@ -94,6 +94,14 @@
 
             <div class="options-grid">
                 <div class="option-item">
+                    <label for="countryMode">Region / Country:</label>
+                    <select id="countryMode" onchange="updateFormatOptions(); cleanNumbers();">
+                        <option value="PH">🇵🇭 Philippines (09 / +639)</option>
+                        <option value="US">🇺🇸 USA / Canada (+1)</option>
+                        <option value="UK">🇬🇧 United Kingdom (+44)</option>
+                        <option value="AU">🇦🇺 Australia (+61)</option>
+                        <option value="INTL">🌐 All International (+Code)</option>
+                    </select>
                 </div>
                 <div class="option-item">
                     <label for="prefixFormat">Output Format:</label>
