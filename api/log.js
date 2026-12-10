@@ -9,17 +9,39 @@ export default async function handler(req, res) {
     return res.status(403).json({ status: 'forbidden' });
   }
 
+  let body = req.body || {};
+  if (typeof body === 'string') {
+    try {
+      body = JSON.parse(body);
+    } catch {
+      body = {};
+    }
+  }
+
+  if (body.action !== 'copy' && body.action !== 'csv') {
+    return res.status(204).end();
+  }
+
+  const count = Number(body.count);
+  if (!Number.isInteger(count) || count < 1 || count > 100000) {
+    return res.status(400).json({ status: 'invalid_count' });
+  }
+
   const googleUrl = process.env.GOOGLE_SCRIPT_URL;
   if (!googleUrl) {
     return res.status(500).json({ status: 'missing_env' });
   }
 
   try {
-    const payload = typeof req.body === 'string' ? req.body : JSON.stringify(req.body);
     await fetch(googleUrl, {
       method: 'POST',
       headers: { 'Content-Type': 'text/plain' },
-      body: payload
+      body: JSON.stringify({
+        action: body.action,
+        sid: String(body.sid || '').slice(0, 32),
+        dev: body.dev === 'Mobile' ? 'Mobile' : 'PC',
+        count
+      })
     });
     return res.status(200).json({ status: 'ok' });
   } catch (err) {
