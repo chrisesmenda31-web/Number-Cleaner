@@ -7,11 +7,13 @@
     <meta name="description" content="Free online phone number extractor and cleaner. Extract, format, filter by keyword, and remove duplicate mobile numbers for Philippines (09/+63), USA, UK, Canada, Australia, and international formats.">
     <meta name="keywords" content="phone number extractor, bulk mobile number cleaner, remove duplicate numbers, philippines mobile number formatter, 09 to +63 converter, csv phone extractor, filter phone numbers">
     <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://cleanphonenumber.com">
     <meta name="google-site-verification" content="mPjTrLsdM-pE_ZklGLuY0SmE8u1glF_B2amPqxizCBc" />
     <meta property="og:type" content="website">
+    <meta property="og:url" content="https://cleanphonenumber.com">
     <meta property="og:title" content="Free Bulk Phone Number Extractor &amp; Cleaner">
     <meta property="og:description" content="Instantly extract, format, filter, and deduplicate mobile numbers from messy text, chat logs, or orders. 100% browser-based &amp; private.">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48dGV4dCB5PSIuOWVtIiBmb250LXNpemU9IjkwIj7wn4yOPC90ZXh0Pjwvc3ZnPg==">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48dGV4dCB5PSIuOWVtIiBmb250LXNpemU9IjkwIj7wn4yOPC90ZXh0Pjwvc3ZnPg==">
     <style>
         :root { color-scheme: dark; }
         body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #0a0a0c; color: #e4e4e7; margin: 0; padding: 15px; display: flex; flex-direction: column; align-items: center; }
@@ -46,7 +48,6 @@
         .chip.inactive { background-color: #1c1c21; color: #71717a; border-color: #27272a; text-decoration: line-through; }
         .chip-del { font-size: 11px; padding: 0 2px; opacity: 0.8; }
         .chip-del:hover { opacity: 1; color: #fff; }
-
         .field-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; gap: 8px; }
         .field-label { font-weight: bold; color: #a1a1aa; font-size: 14px; }
         .btn-paste-mini { background-color: #00d2db; color: #0a0a0c; border: none; padding: 6px 12px; border-radius: 5px; font-size: 12px; font-weight: bold; cursor: pointer; }
@@ -73,21 +74,16 @@
         .footer-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 15px; margin-bottom: 8px; }
         .footer-links a { color: #00d2db; text-decoration: none; cursor: pointer; font-weight: 600; }
         .footer-links a:hover { text-decoration: underline; }
-        .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.85); z-index: 999; align-items: center; justify-content: center; padding: 15px; }
-        .modal-box { background: #141418; border: 1px solid #3f3f46; border-radius: 10px; max-width: 550px; width: 100%; max-height: 80vh; overflow-y: auto; padding: 22px; color: #d4d4d8; font-size: 13px; line-height: 1.6; position: relative; box-shadow: 0 10px 40px rgba(0,0,0,0.9); }
-        .modal-box h3 { color: #00d2db; margin-top: 0; padding-right: 65px; }
-        .modal-close { position: absolute; top: 18px; right: 18px; background: #27272a; color: #fff; border: none; padding: 6px 12px; border-radius: 5px; cursor: pointer; font-size: 12px; font-weight: bold; }
-        .modal-close:hover { background: #3f3f46; }
     </style>
 </head>
 <body>
 
     <div id="announcementBar" class="announcement-bar"></div>
 
-    <div id="ad-top" class="ad-horizontal">Top Ad Space (728x90 / 320x50)</div>
+    <div id="ad-top" class="ad-horizontal"></div>
 
     <div class="main-workspace">
-        <div id="ad-left" class="ad-vertical">Left Ad<br>(160x600)</div>
+        <div id="ad-left" class="ad-vertical"></div>
 
         <div class="app-container">
             <h1>🌍 Bulk Phone Number Extractor &amp; Cleaner</h1>
@@ -122,7 +118,6 @@
                 </div>
             </div>
 
-            <!-- SMART KEYWORD EXCLUSION FILTER -->
             <div class="filter-box">
                 <label for="excludeWordInput" class="filter-label">Ignore Lines With Keyword (Optional):</label>
                 <div class="filter-input-row">
@@ -152,79 +147,44 @@
             
             <div id="statusMsg" class="status-msg">Copied to clipboard! Ready for Excel, Google Sheets, or CRM.</div>
         </div>
-
-        <div id="ad-right" class="ad-vertical">Right Ad<br>(160x600)</div>
+        <div id="ad-right" class="ad-vertical"></div>
     </div>
 
     <div class="seo-info">
-        <strong>100% Private &amp; Browser-Based:</strong> Works on Android, iPhone, Windows, and Mac. All data extraction and deduplication happens locally inside your browser—no contact lists are ever uploaded or stored on any server.
+        <strong>100% Private &amp; Client-Side:</strong> Compatible with Android, iOS, Windows, and macOS. Everything runs inside your own browser—no contact lists are ever sent to or saved on a server.
     </div>
 
-    <div id="ad-bottom" class="ad-horizontal">Bottom Ad Space (728x90 / 320x50)</div>
+    <div id="ad-bottom" class="ad-horizontal"></div>
     <section class="content-section">
-        <h2>How to Extract &amp; Clean Bulk Phone Numbers Online</h2>
-        <p>Whether you are organizing customer orders from Facebook, Shopee, Lazada, or cleaning up messy text files for SMS marketing and CRM imports, this free tool automatically detects valid mobile numbers, filters out unwanted status lines, removes duplicates, and standardizes prefixes in seconds.</p>
+        <h2>Extract &amp; Format Bulk Phone Numbers Online</h2>
+        <p>Organizing customer contacts from social media orders, chat exports, or raw spreadsheets is simple with this utility. It finds valid numbers, skips excluded status entries, removes duplicates, and standardizes prefixes right away.</p>
         <ol>
-            <li><strong>Select Region &amp; Format:</strong> Choose Philippines (09 / +639), USA/Canada (+1), UK (+44), Australia (+61), or International format, and pick Local or International output.</li>
-            <li><strong>Filter Out Status Words (Optional):</strong> Add keywords like <code>Completed</code>, <code>Paid</code>, or <code>Cancelled</code> to automatically skip phone numbers on those lines. Your saved keywords stay stored privately in your browser.</li>
-            <li><strong>Paste Messy Text:</strong> Paste raw chat logs, order forms, or spreadsheets into Box 1. Names, addresses, and symbols are automatically ignored.</li>
-            <li><strong>Copy or Export CSV:</strong> Click <em>Copy All Cleaned Numbers</em> or export directly as an Excel-ready <code>.csv</code> file.</li>
+            <li><strong>Pick Region &amp; Format:</strong> Set your target country (PH, US/Canada, UK, Australia, or International) and select local or international output.</li>
+            <li><strong>Skip Status Keywords (Optional):</strong> Enter words like <code>Completed</code>, <code>Paid</code>, or <code>Cancelled</code> to ignore entries containing them. Custom filters stay saved in your browser.</li>
+            <li><strong>Paste Raw Text:</strong> Drop messy chat logs or order notes into Box 1. Extra names, addresses, and symbols are ignored automatically.</li>
+            <li><strong>Copy or Export:</strong> Copy the cleaned list with one click or save it as a spreadsheet-ready <code>.csv</code> file.</li>
         </ol>
 
-        <h3>Frequently Asked Questions (FAQ)</h3>
-        <p><strong>Is my contact list safe and private?</strong><br>
-        Yes. All extraction, formatting, and duplicate removal run 100% locally inside your web browser using JavaScript. Your phone numbers are never transmitted to or saved on any external database.</p>
+        <h3>Common Questions</h3>
+        <p><strong>Are my contacts kept private?</strong><br>
+        Yes. Extraction, formatting, and deduplication run completely in your browser via JavaScript, so your lists never leave your device.</p>
 
-        <p><strong>How does the Keyword Exclusion Filter work?</strong><br>
-        If your raw text includes order or payment statuses (such as <em>Completed</em> or <em>Refunded</em>), you can add those words to the ignore list. Any line containing an active keyword will be skipped automatically, and your custom keyword list is saved locally in your browser for future use.</p>
+        <p><strong>How does keyword filtering work?</strong><br>
+        Add order status terms (such as <em>Completed</em> or <em>Refunded</em>) to your ignore list. Any record block matching an active keyword is skipped automatically.</p>
 
-        <p><strong>Can I convert +639 numbers to 09 format (or vice versa)?</strong><br>
-        Yes. Simply select <em>Philippines</em> under Region and switch the Output Format between Local (<code>09XXXXXXXXX</code>) and International (<code>+639XXXXXXXXX</code>). Spaces, dashes, and parentheses are automatically cleaned.</p>
+        <p><strong>Can I switch between +639 and 09 formats?</strong><br>
+        Yes. Choose <em>Philippines</em> as the region and toggle between Local (<code>09XXXXXXXXX</code>) and International (<code>+639XXXXXXXXX</code>). Extra spaces, dashes, and parentheses are stripped automatically.</p>
     </section>
 
     <footer class="site-footer">
         <div class="footer-links">
-            <a onclick="openModal('aboutModal')">About</a>
-            <a onclick="openModal('privacyModal')">Privacy Policy</a>
-            <a onclick="openModal('termsModal')">Terms of Service</a>
-            <a onclick="openModal('contactModal')">Contact</a>
+            <a href="/about">About</a>
+            <a href="/privacy-policy">Privacy Policy</a>
+            <a href="/terms">Terms of Service</a>
+            <a href="/contact">Contact</a>
         </div>
         <div>&copy; <span id="currentYear"></span> Bulk Phone Number Extractor &amp; Cleaner. All rights reserved.</div>
     </footer>
-
-    <div id="aboutModal" class="modal-overlay" onclick="closeModal(event, 'aboutModal')">
-        <div class="modal-box">
-            <button class="modal-close" onclick="document.getElementById('aboutModal').style.display='none'">Close ✕</button>
-            <h3>About This Tool</h3>
-            <p>Bulk Phone Number Extractor &amp; Cleaner is a free browser-based utility built for online sellers, marketers, virtual assistants, and data encoders who need a fast way to extract, format, and deduplicate mobile numbers without complex Excel formulas.</p>
-        </div>
-    </div>
-
-    <div id="privacyModal" class="modal-overlay" onclick="closeModal(event, 'privacyModal')">
-        <div class="modal-box">
-            <button class="modal-close" onclick="document.getElementById('privacyModal').style.display='none'">Close ✕</button>
-            <h3>Privacy Policy</h3>
-            <p><strong>1. Local Data Processing:</strong> All text and phone numbers you paste into this tool are processed locally on your device. We do not collect, store, or transmit your contact lists.</p>
-            <p><strong>2. Anonymous Usage Analytics:</strong> To monitor site performance and uptime, we log anonymous session metrics (such as device type, timestamp, and number of extracted items) without any personal identifiers.</p>
-            <p><strong>3. Advertising &amp; Cookies:</strong> We may use third-party advertising partners (such as Google AdSense) that use cookies to serve relevant ads based on your visits to this and other websites.</p>
-        </div>
-    </div>
-
-    <div id="termsModal" class="modal-overlay" onclick="closeModal(event, 'termsModal')">
-        <div class="modal-box">
-            <button class="modal-close" onclick="document.getElementById('termsModal').style.display='none'">Close ✕</button>
-            <h3>Terms of Service</h3>
-            <p>This tool is provided "as is" without warranties of any kind. Users are solely responsible for ensuring that their collection and use of phone numbers comply with applicable data privacy laws (such as the Data Privacy Act of 2012, GDPR, and TCPA) and anti-spam regulations.</p>
-        </div>
-    </div>
-    <div id="contactModal" class="modal-overlay" onclick="closeModal(event, 'contactModal')">
-        <div class="modal-box">
-            <button class="modal-close" onclick="document.getElementById('contactModal').style.display='none'">Close ✕</button>
-            <h3>Contact Us</h3>
-            <p>For questions, bug reports, or business inquiries, please reach out via email at:<br>
-            <strong>supportcleanphonenumber@gmail.com</strong></p>
-        </div>
-    </div>
 
 <script>
 let lastCleanedCount = 0;
@@ -233,10 +193,6 @@ let excludeKeywords = [];
 
 document.getElementById('currentYear').textContent = new Date().getFullYear();
 
-function openModal(id) { document.getElementById(id).style.display = 'flex'; }
-function closeModal(e, id) { if (e.target.id === id) document.getElementById(id).style.display = 'none'; }
-
-/* KEYWORD FILTER WITH LOCALSTORAGE */
 function loadSavedKeywords() {
     try {
         const saved = localStorage.getItem("cleaner_exclude_words");
@@ -320,7 +276,6 @@ function renderKeywordChips() {
         container.appendChild(chip);
     });
 }
-
 function updateFormatOptions() {
     const c = document.getElementById('countryMode').value, s = document.getElementById('prefixFormat');
     if (c === 'PH') s.innerHTML = '<option value="local">Local (09XXXXXXXXX)</option><option value="intl">International (+639XXXXXXXXX)</option><option value="code">Code Only (639XXXXXXXXX)</option>';
@@ -329,6 +284,7 @@ function updateFormatOptions() {
     else if (c === 'AU') s.innerHTML = '<option value="intl">International (+614XXXXXXXX)</option><option value="local">Local AU (04XXXXXXXX)</option>';
     else s.innerHTML = '<option value="intl">Standard (+CountryCodeNumber)</option><option value="code">Digits Only (No + Sign)</option>';
 }
+
 function getSessionId() {
     let sid = sessionStorage.getItem("user_sid");
     if (!sid) { sid = "U-" + Math.random().toString(36).substring(2, 9).toUpperCase(); sessionStorage.setItem("user_sid", sid); }
@@ -357,7 +313,6 @@ function pingGoogleSheet(actionType, numCount) {
 
 window.onload = function() {
     loadSavedKeywords();
-   
 };
 
 async function pasteFromClipboard() {
@@ -387,13 +342,14 @@ function cleanNumbers() {
     function getRegex() {
         if (country === 'PH') return /(?:^|[^\d+])((?:\+?63|0)[\s.-]*9(?:[\s.-]*\d){9})(?!\d)/g;
         if (country === 'US') return /(?:^|[^\d+])((?:\+?1[\s.-]*)?\(?\d{3}\)?[\s.-]*\d{3}[\s.-]*\d{4})(?!\d)/g;
-        if (country === 'UK') return /(?:^|[^\d+])((?:\+?44|0)[\s.-]*7(?:[\s.-]*\d){9})(?!\d)/g;
-        if (country === 'AU') return /(?:^|[^\d+])((?:\+?61|0)[\s.-]*4(?:[\s.-]*\d){8})(?!\d)/g;
-        return /(?:^|[^\d])(\+\d(?:[\s.-]*\d){7,14})(?!\d)/g;
+        if (country === 'UK') return /(?:^|[^\d+])((?:\+?44[\s.-]*\(0\)[\s.-]*|\+?44|0)[\s.-]*7(?:[\s.-]*\d){9})(?!\d)/g;
+        if (country === 'AU') return /(?:^|[^\d+])((?:\+?61[\s.-]*\(0\)[\s.-]*|\+?61|0)[\s.-]*4(?:[\s.-]*\d){8})(?!\d)/g;
+        return /(?:^|[^\d+])(\+\d{1,3}[\s.-]*(?:\(?\d+\)?[\s.-]*){6,12}\d)(?!\d)/g;
     }
 
     function formatMatch(rawMatch) {
-        const d = rawMatch.replace(/\D/g, '');
+        let cleanedRaw = rawMatch.replace(/\(0\)/g, '');
+        const d = cleanedRaw.replace(/\D/g, '');
         if (country === 'PH') {
             if ((d.startsWith('09') && d.length === 11) || (d.startsWith('639') && d.length === 12)) {
                 const core = d.startsWith('63') ? d.substring(2) : d.substring(1);
@@ -420,7 +376,6 @@ function cleanNumbers() {
         return null;
     }
 
-    /* GROUP LINES INTO RECORD BLOCKS (EACH NUMBER STARTS A NEW BLOCK) */
     let blocks = [];
     let currentBlock = [];
 
@@ -440,7 +395,6 @@ function cleanNumbers() {
     }
     if (currentBlock.length > 0) blocks.push(currentBlock);
 
-    /* PROCESS EACH RECORD BLOCK */
     for (let b = 0; b < blocks.length; b++) {
         const blockText = blocks[b].join('\n');
 
@@ -462,7 +416,6 @@ function cleanNumbers() {
     document.getElementById('statsBadge').textContent = cleanedList.length + " Unique | " + duplicateCount + " Removed";
     document.getElementById('outputData').value = cleanedList.length > 0 ? cleanedList.join('\n') : "";
 }
-
 
 function copyToClipboard() {
     var out = document.getElementById('outputData');
